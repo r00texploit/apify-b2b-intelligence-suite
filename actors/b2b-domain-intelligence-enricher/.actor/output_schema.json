@@ -1,0 +1,12 @@
+{
+  "description": "Structured B2B contact, MX/DMARC, tech stack, Shopify & live ATS hiring data.",
+  "title": "Enriched B2B domains dataset",
+  "actorOutputSchemaVersion": 1,
+  "properties": {
+    "dataset": {
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items",
+      "type": "string"
+    }
+  }
+}

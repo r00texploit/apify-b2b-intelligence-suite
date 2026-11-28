@@ -1,0 +1,12 @@
+{
+  "description": "0-100 SEO health score, meta/schema/robots checks, and live broken links per URL.",
+  "title": "Technical SEO audit dataset",
+  "actorOutputSchemaVersion": 1,
+  "properties": {
+    "dataset": {
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items",
+      "type": "string"
+    }
+  }
+}

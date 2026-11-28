@@ -1,0 +1,12 @@
+{
+  "description": "Normalized open job listings directly from Greenhouse, Ashby, Lever & SmartRecruiters APIs.",
+  "title": "Live ATS jobs dataset",
+  "actorOutputSchemaVersion": 1,
+  "properties": {
+    "dataset": {
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items",
+      "type": "string"
+    }
+  }
+}

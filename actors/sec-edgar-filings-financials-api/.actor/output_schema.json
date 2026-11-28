@@ -1,0 +1,12 @@
+{
+  "description": "Structured 10-K/10-Q/8-K filings with official document URLs and latest US-GAAP XBRL financials.",
+  "title": "SEC EDGAR filings dataset",
+  "actorOutputSchemaVersion": 1,
+  "properties": {
+    "dataset": {
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items",
+      "type": "string"
+    }
+  }
+}

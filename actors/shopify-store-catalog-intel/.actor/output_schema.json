@@ -1,0 +1,12 @@
+{
+  "description": "Public product/variant counts, price range, discounts, in-stock ratio & installed Shopify apps.",
+  "title": "Shopify store catalog dataset",
+  "actorOutputSchemaVersion": 1,
+  "properties": {
+    "dataset": {
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items",
+      "type": "string"
+    }
+  }
+}
