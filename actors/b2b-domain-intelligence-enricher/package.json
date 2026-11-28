@@ -1,0 +1,17 @@
+{
+  "name": "b2b-domain-intelligence-enricher",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Flat-rate B2B domain intelligence, contact extraction, DNS/MX email readiness, tech stack, Shopify catalog, and live ATS hiring signals for Apify Store & MCP.",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test:poc": "node src/poc-bench.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

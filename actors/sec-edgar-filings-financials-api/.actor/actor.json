@@ -1,0 +1,25 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-edgar-filings-financials-api",
+  "title": "US SEC EDGAR Company Filings & XBRL Financials API",
+  "description": "Pull clean 10-K, 10-Q, 8-K & Form 4 filings plus latest XBRL Revenue, Net Income, Assets & Cash directly from official SEC EDGAR public JSON APIs by stock ticker or CIK. Zero proxies, MCP & n8n ready.",
+  "version": "1.0",
+  "meta": { "templateId": "js-empty" },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "SEC EDGAR Filings",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["ticker", "companyName", "form", "filingDate", "reportDate", "latestRevenueUsd", "latestNetIncomeUsd", "documentUrl"]
+          },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}

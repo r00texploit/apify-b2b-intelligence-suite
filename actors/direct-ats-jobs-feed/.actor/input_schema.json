@@ -1,0 +1,54 @@
+{
+  "title": "Direct ATS Career-Site Jobs Feed Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companies": {
+      "title": "Company Slugs, Domains, or ATS Board URLs",
+      "type": "array",
+      "description": "Enter company slugs (linear, apify, stripe), domains (gymshark.com), or direct Greenhouse/Ashby/Lever/SmartRecruiters career URLs.",
+      "editor": "stringList",
+      "prefill": [
+        "apify",
+        "linear",
+        "gymshark"
+      ],
+      "default": [
+        "apify",
+        "linear",
+        "gymshark"
+      ]
+    },
+    "keywords": {
+      "title": "Title or Department Keywords (Optional)",
+      "type": "array",
+      "description": "Filter jobs whose title or department matches any keyword (case-insensitive). Leave empty to return all open roles.",
+      "editor": "stringList",
+      "default": []
+    },
+    "locationFilter": {
+      "title": "Location Filter (Optional)",
+      "type": "string",
+      "description": "Only return jobs whose location contains this text (e.g., Remote, New York, London, Dubai).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "remoteOnly": {
+      "title": "Remote Jobs Only",
+      "type": "boolean",
+      "description": "Return only jobs marked remote or with 'remote' in the location.",
+      "default": false
+    },
+    "maxJobsPerCompany": {
+      "title": "Max Jobs per Company",
+      "type": "integer",
+      "description": "Maximum number of matching jobs to emit per company (1–500).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    }
+  },
+  "required": [
+    "companies"
+  ]
+}

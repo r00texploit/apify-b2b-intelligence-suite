@@ -1,0 +1,41 @@
+{
+  "actorSpecification": 1,
+  "name": "technical-seo-broken-link-auditor",
+  "title": "Technical SEO, Meta, Schema & Broken-Link Auditor",
+  "description": "Fast zero-proxy Technical SEO crawler: 0-100 health score, title/meta/canonical/H1/OG/JSON-LD checks, robots.txt & sitemap discovery, missing alt tags, and live broken-link detection. MCP & n8n ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Technical SEO Audit Results",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "url",
+              "httpStatus",
+              "seoScore",
+              "ttfbMs",
+              "titleLength",
+              "metaDescLength",
+              "h1Count",
+              "schemaTypes",
+              "brokenLinksCount",
+              "criticalIssuesCount",
+              "issues"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

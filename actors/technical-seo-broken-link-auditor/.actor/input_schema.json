@@ -1,0 +1,48 @@
+{
+  "title": "Technical SEO & Broken-Link Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "URLs or Domains to Audit",
+      "type": "array",
+      "description": "Enter full URLs (https://apify.com) or raw domains (linear.app). Automatically normalized.",
+      "editor": "stringList",
+      "prefill": [
+        "apify.com",
+        "linear.app",
+        "basecamp.com"
+      ],
+      "default": [
+        "apify.com",
+        "linear.app",
+        "basecamp.com"
+      ]
+    },
+    "checkBrokenLinks": {
+      "title": "Verify Outgoing Links (Broken-Link Check)",
+      "type": "boolean",
+      "description": "Checks outgoing links on each audited page using fast HTTP HEAD/GET requests to detect 404/5xx broken URLs.",
+      "default": true
+    },
+    "maxLinksToCheckPerPage": {
+      "title": "Max Links Checked per Page",
+      "type": "integer",
+      "description": "Cap on outgoing links verified per page (0–30) to keep runs fast and predictable.",
+      "default": 12,
+      "minimum": 0,
+      "maximum": 30
+    },
+    "concurrency": {
+      "title": "Concurrent Page Audits",
+      "type": "integer",
+      "description": "Number of pages audited in parallel (1–20).",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 20
+    }
+  },
+  "required": [
+    "startUrls"
+  ]
+}

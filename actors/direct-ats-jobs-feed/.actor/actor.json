@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "name": "direct-ats-jobs-feed",
+  "title": "Direct ATS Career-Site Jobs Feed — Greenhouse, Ashby, Lever",
+  "description": "Pull live open jobs directly from official Greenhouse, Ashby, Lever & SmartRecruiters career APIs with keyword/remote filters and compensation. Zero proxies, zero scraping breaks, MCP & n8n ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Live ATS Job Listings",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "company",
+              "atsPlatform",
+              "title",
+              "department",
+              "location",
+              "isRemote",
+              "compensation",
+              "publishedAt",
+              "applyUrl"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

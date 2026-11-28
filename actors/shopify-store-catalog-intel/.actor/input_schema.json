@@ -1,0 +1,32 @@
+{
+  "title": "Shopify Store Catalog & App-Stack Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeDomains": {
+      "title": "Shopify Store Domains or URLs",
+      "type": "array",
+      "description": "Enter Shopify store domains (kith.com, chubbiesshorts.com) or full URLs. Automatically normalized.",
+      "editor": "stringList",
+      "prefill": ["kith.com", "chubbiesshorts.com", "allbirds.com"],
+      "default": ["kith.com", "chubbiesshorts.com", "allbirds.com"]
+    },
+    "maxProductsPerStore": {
+      "title": "Max Products Sampled per Store",
+      "type": "integer",
+      "description": "Number of public catalog products to inspect per store via /products.json (10–250).",
+      "default": 250,
+      "minimum": 10,
+      "maximum": 250
+    },
+    "concurrency": {
+      "title": "Concurrent Stores",
+      "type": "integer",
+      "description": "Number of Shopify stores analyzed in parallel (1–20).",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 20
+    }
+  },
+  "required": ["storeDomains"]
+}

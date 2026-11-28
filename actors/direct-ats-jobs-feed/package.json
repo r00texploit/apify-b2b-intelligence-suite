@@ -1,0 +1,16 @@
+{
+  "name": "direct-ats-jobs-feed",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Direct live ATS career-site jobs feed across Greenhouse, Ashby, Lever, and SmartRecruiters public JSON APIs.",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

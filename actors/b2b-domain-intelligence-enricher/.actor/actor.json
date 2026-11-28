@@ -1,0 +1,43 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-domain-intelligence-enricher",
+  "title": "B2B Domain Enricher — Contacts, Tech Stack, MX & Jobs",
+  "description": "Flat-rate per-domain B2B enrichment: emails, socials, live MX/SPF/DMARC email score, 38+ tech stack signals, Shopify catalog stats & live ATS open jobs. Zero proxies, MCP & n8n ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Enriched B2B Domains",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "domain",
+              "companyName",
+              "primaryEmail",
+              "emailProvider",
+              "emailReadinessScore",
+              "phones",
+              "linkedinUrl",
+              "techStack",
+              "atsPlatform",
+              "openJobsCount",
+              "isShopify",
+              "shopifyProductCount",
+              "status"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

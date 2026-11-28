@@ -1,0 +1,16 @@
+{
+  "name": "technical-seo-broken-link-auditor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fast zero-proxy Technical SEO, Schema, OpenGraph & Broken-Link Auditor for Apify Store & MCP.",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "title": "B2B Domain Intelligence & Contact Enricher Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains or URLs to Enrich",
+      "type": "array",
+      "description": "Accepts raw domains (stripe.com), full URLs (https://linear.app), or messy paste lines. Automatically normalized and deduplicated.",
+      "editor": "stringList",
+      "prefill": [
+        "apify.com",
+        "linear.app",
+        "basecamp.com"
+      ],
+      "default": [
+        "apify.com",
+        "linear.app",
+        "basecamp.com"
+      ]
+    },
+    "maxSubpagesPerDomain": {
+      "title": "Max Contact/Careers Subpages per Domain",
+      "type": "integer",
+      "description": "Number of high-value subpages (/contact, /about, /careers, /team) to check in addition to the homepage. Flat per-domain pricing applies regardless.",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 6
+    },
+    "checkHiringSignals": {
+      "title": "Detect Live ATS Open Jobs",
+      "type": "boolean",
+      "description": "Checks official public ATS APIs (Greenhouse, Lever, Ashby, Workable, SmartRecruiters) to return live open role counts and sample job titles.",
+      "default": true
+    },
+    "checkShopifyCatalog": {
+      "title": "Extract Public Shopify Catalog Metrics",
+      "type": "boolean",
+      "description": "When Shopify is detected, checks the store's public /products.json endpoint for product counts, price range, and top categories.",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Concurrent Domains",
+      "type": "integer",
+      "description": "Number of domains to enrich in parallel (1–25). Higher concurrency speeds up large batches.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "requestTimeoutMs": {
+      "title": "Per-Request Timeout (ms)",
+      "type": "integer",
+      "description": "Maximum milliseconds to wait per HTTP request before skipping a slow page (prevents hanging runs).",
+      "default": 8000,
+      "minimum": 2000,
+      "maximum": 20000
+    }
+  },
+  "required": [
+    "domains"
+  ]
+}

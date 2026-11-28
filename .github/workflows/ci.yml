@@ -1,0 +1,30 @@
+name: Actor Syntax & Smoke Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify syntax of all Actor modules
+        run: |
+          for f in actors/*/src/*.mjs; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+      - name: Verify actor.json & input_schema.json valid JSON
+        run: |
+          node -e '
+            const fs = require("fs");
+            const glob = fs.readdirSync("actors");
+            for (const d of glob) {
+              JSON.parse(fs.readFileSync(`actors/${d}/.actor/actor.json`, "utf8"));
+              JSON.parse(fs.readFileSync(`actors/${d}/.actor/input_schema.json`, "utf8"));
+              console.log("Valid schemas:", d);
+            }
+          '

@@ -1,0 +1,10 @@
+{
+  "name": "shopify-store-catalog-intel",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Public Shopify store catalog, pricing, inventory & installed app-stack analyzer.",
+  "main": "src/main.mjs",
+  "scripts": { "start": "node src/main.mjs" },
+  "dependencies": { "apify": "^3.4.0" },
+  "engines": { "node": ">=20.0.0" }
+}

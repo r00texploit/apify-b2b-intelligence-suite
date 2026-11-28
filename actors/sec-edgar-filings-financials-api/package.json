@@ -1,0 +1,10 @@
+{
+  "name": "sec-edgar-filings-financials-api",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Official US SEC EDGAR filings and XBRL key financials extractor.",
+  "main": "src/main.mjs",
+  "scripts": { "start": "node src/main.mjs" },
+  "dependencies": { "apify": "^3.4.0" },
+  "engines": { "node": ">=20.0.0" }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "SEC EDGAR Company Filings & Financials Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "tickers": {
+      "title": "Stock Tickers or CIKs",
+      "type": "array",
+      "description": "Enter US public stock tickers (AAPL, MSFT, NVDA) or numeric SEC CIKs.",
+      "editor": "stringList",
+      "prefill": ["AAPL", "MSFT", "NVDA"],
+      "default": ["AAPL", "MSFT", "NVDA"]
+    },
+    "formTypes": {
+      "title": "SEC Form Types to Include",
+      "type": "array",
+      "description": "Filter by SEC form types (e.g., 10-K, 10-Q, 8-K, S-1, DEF 14A). Leave empty for all forms.",
+      "editor": "stringList",
+      "default": ["10-K", "10-Q", "8-K"]
+    },
+    "maxFilingsPerCompany": {
+      "title": "Max Filings per Company",
+      "type": "integer",
+      "description": "Maximum number of most recent matching filings to return per ticker (1–100).",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "includeKeyFinancials": {
+      "title": "Attach Latest XBRL Financials",
+      "type": "boolean",
+      "description": "Fetches official SEC XBRL companyfacts to attach latest annual/quarterly Revenue, Net Income, Assets, and Cash.",
+      "default": true
+    }
+  },
+  "required": ["tickers"]
+}
