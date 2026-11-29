@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "name": "us-federal-contract-award-intel",
+  "title": "US Federal Contract Awards & Incumbent Intelligence",
+  "description": "Pull official US federal prime contract awards, incumbent vendors, agencies, NAICS/PSC codes, contract values & performance windows directly from the public USAspending.gov v2 API. Zero proxies, n8n & MCP ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "US Federal Contract Awards",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "rowId",
+              "awardId",
+              "recipientName",
+              "awardAmountUsd",
+              "awardingAgency",
+              "awardingSubAgency",
+              "contractAwardType",
+              "startDate",
+              "endDate",
+              "naicsCode",
+              "pscCode"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

@@ -11,26 +11,36 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verify syntax of all Actor modules
-        run: |
-          for f in actors/*/src/*.mjs; do
-            echo "Checking $f"
-            node --check "$f"
-          done
-      - name: Verify actor.json, input_schema.json & output_schema.json valid JSON
+      - name: Verify all 10 required Actors, manifests, schemas, and JS syntax
         run: |
           node -e '
             const fs = require("fs");
-            const glob = fs.readdirSync("actors");
-            for (const d of glob) {
-              JSON.parse(fs.readFileSync(`actors/${d}/.actor/actor.json`, "utf8"));
-              JSON.parse(fs.readFileSync(`actors/${d}/.actor/input_schema.json`, "utf8"));
-              JSON.parse(fs.readFileSync(`actors/${d}/.actor/output_schema.json`, "utf8"));
-              console.log("Valid schemas:", d);
+            const { execFileSync } = require("child_process");
+            const expected = [
+              "b2b-domain-intelligence-enricher",
+              "direct-ats-jobs-feed",
+              "technical-seo-broken-link-auditor",
+              "shopify-store-catalog-intel",
+              "sec-edgar-filings-financials-api",
+              "gleif-lei-registry-enricher",
+              "us-federal-contract-award-intel",
+              "npm-pypi-package-metadata-intel",
+              "saas-vendor-status-monitor",
+              "clinical-trial-sponsor-registry-intel"
+            ];
+            for (const slug of expected) {
+              const base = `actors/${slug}`;
+              for (const req of ["Dockerfile", "package.json", ".actor/actor.json", ".actor/input_schema.json", ".actor/output_schema.json"]) {
+                const p = `${base}/${req}`;
+                if (!fs.existsSync(p)) throw new Error(`Missing required file: ${p}`);
+                if (req.endsWith(".json")) JSON.parse(fs.readFileSync(p, "utf8"));
+              }
+              const srcDir = `${base}/src`;
+              const mjsFiles = fs.readdirSync(srcDir).filter(f => f.endsWith(".mjs"));
+              if (!mjsFiles.length) throw new Error(`No .mjs entrypoints in ${srcDir}`);
+              for (const f of mjsFiles) execFileSync(process.execPath, ["--check", `${srcDir}/${f}`], { stdio: "inherit" });
+              console.log(`OK [10/10 check]: ${slug} (${mjsFiles.length} modules)`);
             }
           '
-      - name: Run Wave 2 offline unit and fixture tests
-        run: |
-          if [ -f tests/wave2.test.mjs ]; then
-            node --test --test-name-pattern='^(?!Live smoke)' tests/wave2.test.mjs
-          fi
+      - name: Run mandatory Wave 2 offline unit and fixture tests
+        run: node --test --test-skip-pattern="Live smoke" tests/wave2.test.mjs

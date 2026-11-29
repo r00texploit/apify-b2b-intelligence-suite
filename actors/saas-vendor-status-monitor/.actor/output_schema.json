@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SaaS Vendor Status Monitor Output",
+  "description": "Current-state SaaS vendor status snapshots dataset and RUN_SUMMARY diagnostics.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Vendor Status Snapshots Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary (KV Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

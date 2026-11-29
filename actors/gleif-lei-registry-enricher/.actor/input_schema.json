@@ -1,0 +1,61 @@
+{
+  "title": "GLEIF LEI Registry Enricher Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "leis": {
+      "title": "LEI Codes (Exact Lookup)",
+      "type": "array",
+      "description": "Up to 50 ISO 17442 20-character Legal Entity Identifiers (e.g., HWUPKR0MPOU8FGXBT394). Processed before name searches.",
+      "editor": "stringList",
+      "prefill": ["HWUPKR0MPOU8FGXBT394"],
+      "default": ["HWUPKR0MPOU8FGXBT394"],
+      "items": {
+        "type": "string"
+      }
+    },
+    "legalNames": {
+      "title": "Company Legal Names (Search)",
+      "type": "array",
+      "description": "Up to 10 legal entity names (2–160 characters each) to search in the official GLEIF registry.",
+      "editor": "stringList",
+      "prefill": ["Apple Inc."],
+      "default": ["Apple Inc."],
+      "items": {
+        "type": "string"
+      }
+    },
+    "country": {
+      "title": "Legal Address Country Filter (ISO Alpha-2)",
+      "type": "string",
+      "description": "Optional 2-letter ISO country code (e.g., US, GB, DE) applied to legalNames searches only.",
+      "editor": "textfield",
+      "prefill": "US"
+    },
+    "maxMatchesPerName": {
+      "title": "Max Matches per Legal Name",
+      "type": "integer",
+      "description": "Maximum accepted LEI candidate rows emitted per legal name query (1–20).",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "maxRows": {
+      "title": "Max Total Rows",
+      "type": "integer",
+      "description": "Maximum unique LEI records emitted across the entire run (1–250).",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 250
+    },
+    "requestTimeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request timeout through completion of body read in milliseconds (2000–15000).",
+      "default": 8000,
+      "minimum": 2000,
+      "maximum": 15000
+    }
+  },
+  "required": []
+}

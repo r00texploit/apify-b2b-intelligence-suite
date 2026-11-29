@@ -1,0 +1,16 @@
+{
+  "name": "us-federal-contract-award-intel",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Keyless USAspending.gov v2 federal prime contract awards and incumbent intelligence.",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

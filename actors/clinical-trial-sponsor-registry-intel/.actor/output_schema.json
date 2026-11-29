@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "ClinicalTrials.gov Sponsor Portfolio Intel Output",
+  "description": "Deduplicated clinical trial registry records dataset and RUN_SUMMARY diagnostics.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Clinical Studies Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary (KV Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

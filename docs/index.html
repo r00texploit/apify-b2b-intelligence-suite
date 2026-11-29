@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Proxy B2B Data APIs &amp; Remote MCP Hub for n8n, Clay &amp; AI Agents</title>
+  <meta name="description" content="10 zero-proxy Apify Actors &amp; Remote MCP tools for B2B enrichment, ATS jobs, Shopify, SEC EDGAR &amp; public registries. Flat $4–$10/1k Pay-Per-Event + free browser robots.txt &amp; llms.txt AI-crawler analyzer." />
+  <style>
+    :root {
+      --bg: #0a0d14;
+      --surface: #121723;
+      --surface-2: #182032;
+      --border: #253048;
+      --text: #eef3ff;
+      --muted: #98a6c4;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(10,13,20,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-2); display: inline-block; }
+    .nav-links { display: flex; gap: 16px; font-size: 0.88rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 56px 0 44px; }
+    .badge { display: inline-block; font-family: var(--mono); font-size: 0.76rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--accent-2); margin-bottom: 18px; }
+    h1 { font-size: clamp(1.85rem, 3.8vw, 2.85rem); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 16px; max-width: 900px; }
+    .subhead { font-size: 1.08rem; color: var(--muted); max-width: 780px; margin: 0 0 26px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; border: 1px solid var(--border); cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease; background: var(--surface); color: var(--text); }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #04101c; border-color: var(--accent); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 8px; }
+    section { padding: 44px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.55rem; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .lead { color: var(--muted); margin: 0 0 22px; max-width: 800px; font-size: 0.96rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab { padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; font-size: 0.84rem; font-weight: 600; }
+    .tab.active { background: rgba(56,189,248,0.14); border-color: var(--accent); color: var(--text); }
+    .code-box { position: relative; background: #06080d; border: 1px solid var(--border); border-radius: 12px; padding: 15px 80px 15px 15px; overflow-x: auto; font-family: var(--mono); font-size: 0.82rem; color: #dbeafe; margin: 10px 0 14px; white-space: pre-wrap; word-break: break-word; }
+    .copy-btn { position: absolute; top: 10px; right: 10px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 5px 10px; font-size: 0.76rem; cursor: pointer; font-family: var(--sans); }
+    .copy-btn:hover { border-color: var(--accent); }
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 0.86rem; cursor: pointer; }
+    .check-item.disabled { opacity: 0.55; cursor: not-allowed; }
+    .check-item input { margin-top: 3px; accent-color: var(--accent); }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; font-weight: 600; vertical-align: middle; }
+    .tag-live { background: rgba(52,211,153,0.14); color: var(--accent-2); }
+    .tag-soon { background: rgba(251,191,36,0.14); color: var(--warn); }
+    .tag-allow { background: rgba(52,211,153,0.16); color: var(--accent-2); }
+    .tag-block { background: rgba(248,113,113,0.16); color: var(--danger); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--surface); }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); color: var(--text); font-weight: 600; white-space: nowrap; }
+    td { color: var(--muted); }
+    td strong { color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .hl { background: rgba(56,189,248,0.06); color: var(--text); }
+    label.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--muted); }
+    input[type="number"], input[type="text"], select, textarea { background: #070a11; border: 1px solid var(--border); border-radius: 9px; color: var(--text); padding: 9px 11px; font-family: var(--sans); font-size: 0.9rem; width: 100%; }
+    textarea { font-family: var(--mono); font-size: 0.8rem; min-height: 140px; resize: vertical; }
+    .calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); }
+    .kpi-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: var(--text); font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.76rem; color: var(--accent-2); margin-top: 2px; }
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 44px; color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> Zero-Proxy B2B Intelligence Suite</div>
+      <nav class="nav-links">
+        <a href="#mcp-builder">MCP Builder</a>
+        <a href="#calculator">PPE Calculator</a>
+        <a href="#robots-tool">Free AI-Crawler Tool</a>
+        <a href="#actors">10 Actors</a>
+        <a href="#pricing">Benchmarks</a>
+        <a href="https://apify.com/booming_tuxedo" target="_blank" rel="noopener">Apify Store →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top:none;">
+      <span class="badge">5 Live Actors Now · 5 Wave 2 Actors Publishing Nov 30, 2026 00:05 UTC · Flat $4–$10 / 1k PPE</span>
+      <h1>Deterministic B2B &amp; Public-Registry APIs for n8n, Clay, and AI Agents — Zero Proxies, $0 Monthly Floor.</h1>
+      <p class="subhead">
+        Skip <strong>$185–$495/mo</strong> enrichment seats and brittle headless scrapers. Connect lightweight HTTP &amp; official public-JSON Actors to <strong>Claude, Cursor, Windsurf, VS Code, or OpenMausBot</strong> via Remote MCP — or trigger them in one sync step from <strong>n8n, Make, or Clay</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#mcp-builder">Generate Remote MCP Config</a>
+        <a class="btn" href="https://apify.com/booming_tuxedo" target="_blank" rel="noopener">Run Live Actors ($5/mo Free Credit)</a>
+        <a class="btn" href="#robots-tool">Try Free AI-Crawler &amp; llms.txt Tool</a>
+        <a class="btn" href="https://github.com/r00texploit/apify-b2b-intelligence-suite/tree/main/templates/n8n" target="_blank" rel="noopener">5 Free n8n JSON Templates</a>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Zero Proxies, Zero Headless Bloat</h3>
+          <p>Pure HTTP, native DNS (<code>MX</code>/<code>SPF</code>/<code>DMARC</code>), and official public JSON feeds (Greenhouse, Ashby, Lever, SmartRecruiters, SEC EDGAR, GLEIF, USAspending, npm/PyPI, Statuspage, ClinicalTrials.gov).</p>
+        </div>
+        <div class="card">
+          <h3>Flat Pay-Per-Event ($4–$10 / 1k)</h3>
+          <p>No monthly seats, no expiring credits, and unreachable targets cost <code>$0</code>. Test ~1,000 domains or 1,250 Shopify stores inside Apify's free <code>$5/mo</code> credit.</p>
+        </div>
+        <div class="card">
+          <h3>Native Remote MCP + Sync REST</h3>
+          <p>Streamable HTTP via <code>mcp.apify.com</code> with OAuth 2.1 — or drop-in sync REST calls using built-in n8n HTTP Request nodes (zero community nodes).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp-builder">
+      <h2>Interactive Remote MCP Config &amp; API Snippet Builder</h2>
+      <p class="lead">Select any combination of our <strong>5 live Wave 1 Actors</strong> to generate an exact, copy-ready config with zero secrets embedded. Wave 2 Actors unlock automatically after 2026-11-30 00:05 UTC.</p>
+
+      <div class="check-grid" id="actor-checks"></div>
+
+      <div class="tabs" id="client-tabs">
+        <button class="tab active" data-tab="cursor">Cursor (.cursor/mcp.json)</button>
+        <button class="tab" data-tab="vscode">VS Code (.vscode/mcp.json)</button>
+        <button class="tab" data-tab="claude-cli">Claude Code CLI</button>
+        <button class="tab" data-tab="claude-url">Claude Desktop / OpenMausBot URL</button>
+        <button class="tab" data-tab="windsurf">Windsurf (Legacy JSON)</button>
+        <button class="tab" data-tab="curl">cURL Sync REST</button>
+        <button class="tab" data-tab="node">Node.js (fetch)</button>
+      </div>
+
+      <div class="code-box">
+        <button class="copy-btn" id="copy-mcp-btn">Copy</button>
+        <code id="mcp-output"></code>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button class="btn btn-sm" id="download-mcp-btn">Download Config File</button>
+        <span class="note" style="margin:0;">REST examples include <code>maxTotalChargeUsd=0.10</code> safety cap and read <code>APIFY_TOKEN</code> from your environment.</span>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <h2>Pay-Per-Event Cost Estimator</h2>
+      <p class="lead">Exact estimates in integer microdollars based on verified Store Pay-Per-Event pricing as of 2026-11-29 (before Apify free $5/mo credit).</p>
+      <div class="card">
+        <div class="grid-3">
+          <label class="field">
+            Select Actor
+            <select id="calc-actor"></select>
+          </label>
+          <label class="field">
+            Billable Items (Events)
+            <input type="number" id="calc-qty" value="1000" min="0" max="1000000" step="50" />
+          </label>
+          <label class="field">
+            Apify Plan Tier
+            <select id="calc-tier">
+              <option value="FREE">Free / Bronze</option>
+              <option value="SILVER">Silver</option>
+              <option value="GOLD">Gold / Platinum / Diamond</option>
+            </select>
+          </label>
+        </div>
+        <div class="calc-out">
+          <div class="kpi">
+            <div class="kpi-label">Estimated Run Charge</div>
+            <div class="kpi-val" id="kpi-total">$5.00</div>
+            <div class="kpi-sub" id="kpi-unit">$5.00 / 1,000 events</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Covered by $5/mo Free Credit?</div>
+            <div class="kpi-val" id="kpi-free">Yes</div>
+            <div class="kpi-sub" id="kpi-free-sub">100% covered on Apify Free</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Approx. Clay Equivalent (10 credits/row)</div>
+            <div class="kpi-val" id="kpi-clay">$500.00</div>
+            <div class="kpi-sub">At $0.05/Data Credit benchmark</div>
+          </div>
+        </div>
+        <p class="note">Includes $0.00005 Actor start event on Wave 1 Actors. Unreachable/invalid inputs emit $0 billable events. Verify live tier rates on the <a href="https://apify.com/booming_tuxedo" target="_blank" rel="noopener">Apify Store</a>.</p>
+      </div>
+    </section>
+
+    <section id="robots-tool">
+      <h2>Free Local Tool: AI-Crawler <code>robots.txt</code> &amp; <code>llms.txt</code> Policy Analyzer</h2>
+      <p class="lead">100% browser-side RFC 9309 longest-match evaluator — zero data leaves your browser. Test how 10 major AI crawlers treat your paths, or generate a ready-to-drop <code>llms.txt</code> file. Need to audit 100–5,000 client URLs in bulk? Run our <a href="https://apify.com/booming_tuxedo/technical-seo-broken-link-auditor" target="_blank" rel="noopener">Technical SEO &amp; Broken-Link Auditor ($5/1k)</a>.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Paste <code>robots.txt</code> &amp; Target Path</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+            <button class="btn btn-sm" id="load-sample-open">Load Sample (Mixed AI Policy)</button>
+            <button class="btn btn-sm" id="load-sample-strict">Load Sample (Strict Block)</button>
+          </div>
+          <label class="field" style="margin-bottom:10px;">
+            Path to Test (starts with <code>/</code>)
+            <input type="text" id="test-path" value="/docs/api" />
+          </label>
+          <label class="field">
+            robots.txt Content
+            <textarea id="robots-input">User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /internal/
+
+User-agent: GPTBot
+Disallow: /private/
+Allow: /docs/
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Allow: /docs/
+Disallow: /app/</textarea>
+          </label>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="analyze-robots-btn">Evaluate 10 AI Crawlers</button>
+            <button class="btn btn-sm" id="gen-llms-btn">Generate Starter llms.txt</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2. RFC 9309 Bot Decision Matrix</h3>
+          <p id="robots-summary" style="margin-bottom:12px;">Click Evaluate to inspect allow/disallow verdicts and matched rules.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>AI Crawler</th><th>Verdict</th><th>Matched Group &amp; Rule</th></tr>
+              </thead>
+              <tbody id="robots-results"></tbody>
+            </table>
+          </div>
+          <div id="llms-box" style="display:none;margin-top:14px;">
+            <strong>Generated Starter <code>llms.txt</code></strong>
+            <div class="code-box" style="margin-top:6px;">
+              <button class="copy-btn" id="copy-llms-btn">Copy</button>
+              <code id="llms-output"></code>
+            </div>
+            <button class="btn btn-sm" id="download-llms-btn">Download llms.txt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="actors">
+      <h2>Complete 10-Actor B2B &amp; Public-Registry Catalog</h2>
+      <p class="lead">Wave 1 (5 Actors) is live and public on Apify Store now. Wave 2 (5 Actors) is built, smoke-tested on Apify Cloud at 256 MB, and scheduled for automatic publication on <strong>2026-11-30 00:05 UTC</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Actor</th><th>Status</th><th>PPE Rate (Free/Bronze → Gold+)</th><th>What It Extracts</th></tr>
+          </thead>
+          <tbody id="catalog-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Public Pricing Benchmarks (Verified Nov 2026)</h2>
+      <p class="lead">Incumbent platforms bundle proprietary contact databases or full CRM UIs that we intentionally exclude. This suite targets developers and RevOps teams who want deterministic public-web &amp; official-API signals at commodity unit economics.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th class="hl">This Suite (Apify PPE)</th>
+              <th>Clay</th>
+              <th>Apollo.io</th>
+              <th>BuiltWith</th>
+              <th>DIY Headless + Proxy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Monthly Minimum</strong></td><td class="hl"><strong>$0/mo</strong> ($5/mo Apify free credit)</td><td>$185/mo (Launch) · $495/mo (Growth)</td><td>$49–$65/seat (Basic) · $79–$99 (Pro)</td><td>$295/mo (Basic) · $495/mo (Pro)</td><td>$50–$200+/mo compute + proxies</td></tr>
+            <tr><td><strong>Est. Cost / 1,000 Rows</strong></td><td class="hl"><strong>$4–$10 / 1k</strong> flat</td><td>~$50/1k at $0.05/credit; ~$300–$1,000/1k for waterfalls</td><td>~$20–$26/1k (non-rollover credits)</td><td>Fixed tier regardless of volume</td><td>Proxy GB + maintenance overhead</td></tr>
+            <tr><td><strong>Native Remote MCP</strong></td><td class="hl"><strong>Yes</strong> (Streamable HTTP + OAuth 2.1)</td><td>No standalone scraping MCP</td><td>No native remote MCP</td><td>No native remote MCP</td><td>Self-hosted required</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Maintained by <strong>Abdelhalim Ghazi</strong> (<a href="https://apify.com/booming_tuxedo" target="_blank" rel="noopener">booming_tuxedo</a>) ·
+      <a href="https://github.com/r00texploit/apify-b2b-intelligence-suite" target="_blank" rel="noopener">GitHub Repo</a> ·
+      <a href="https://github.com/r00texploit/apify-b2b-intelligence-suite/tree/main/templates/n8n" target="_blank" rel="noopener">n8n Templates</a> ·
+      <a href="https://github.com/r00texploit/apify-b2b-intelligence-suite/issues" target="_blank" rel="noopener">Report Edge Case</a>
+    </div>
+  </footer>
+
+  <script>
+    const ACTORS = [
+      { slug: 'b2b-domain-intelligence-enricher', title: 'B2B Company & Domain Enricher', wave: 1, live: true, event: 'domain-enriched', startFeeMicro: 50, pricesMicro: { FREE: 5000, SILVER: 4000, GOLD: 3000 }, desc: 'Same-domain emails (incl. Cloudflare decode), socials, live MX/SPF/DMARC deliverability score, 38+ tech-stack signals, ATS open-job counts & Shopify catalog stats.', sample: { domains: ['linear.app', 'posthog.com'] } },
+      { slug: 'direct-ats-jobs-feed', title: 'Direct ATS Jobs Feed', wave: 1, live: true, event: 'job-extracted', startFeeMicro: 50, pricesMicro: { FREE: 4000, SILVER: 3000, GOLD: 2000 }, desc: 'Live open roles from official Greenhouse, Ashby, Lever & SmartRecruiters JSON APIs with keyword/remote filters and compensation.', sample: { companies: ['linear', 'apify'], keywords: ['engineer'], maxJobsPerCompany: 25 } },
+      { slug: 'sec-edgar-filings-financials-api', title: 'SEC EDGAR Filings & XBRL API', wave: 1, live: true, event: 'filing-extracted', startFeeMicro: 50, pricesMicro: { FREE: 5000, SILVER: 4000, GOLD: 3000 }, desc: 'Official 10-K, 10-Q, 8-K, S-1, DEF 14A & Form 4 filings plus latest US-GAAP XBRL Revenue, Net Income, Assets & Cash by ticker/CIK.', sample: { tickers: ['AAPL', 'MSFT'], formTypes: ['10-K', '10-Q'], maxFilingsPerCompany: 5 } },
+      { slug: 'shopify-store-catalog-intel', title: 'Shopify Store Catalog & App Intel', wave: 1, live: true, event: 'store-analyzed', startFeeMicro: 50, pricesMicro: { FREE: 4000, SILVER: 3000, GOLD: 2500 }, desc: 'SKU/variant/collection counts, price distribution, discount %, in-stock ratio, top vendors & 25+ installed Shopify apps.', sample: { storeDomains: ['allbirds.com', 'gymshark.com'], maxProductsPerStore: 100 } },
+      { slug: 'technical-seo-broken-link-auditor', title: 'Technical SEO & Broken-Link Auditor', wave: 1, live: true, event: 'page-audited', startFeeMicro: 50, pricesMicro: { FREE: 5000, SILVER: 4000, GOLD: 3000 }, desc: '0–100 health score across meta tags, canonicals, H1/H2, JSON-LD schema, robots.txt/sitemap discovery, missing alt tags & outgoing 404 checks.', sample: { startUrls: ['https://apify.com', 'https://linear.app'], checkBrokenLinks: true } },
+      { slug: 'gleif-lei-registry-enricher', title: 'GLEIF LEI Global Company Registry', wave: 2, live: false, event: 'lei-record', startFeeMicro: 0, pricesMicro: { FREE: 5000, SILVER: 4000, GOLD: 3000 }, desc: 'ISO 17442 global LEI lookup & legal-name search with HQ/legal addresses, registry authority IDs, entity status & renewal dates.', sample: { legalNames: ['Apple Inc.'], country: 'US', maxRows: 10 } },
+      { slug: 'us-federal-contract-award-intel', title: 'US Federal Contract Awards Intel', wave: 2, live: false, event: 'contract-award', startFeeMicro: 0, pricesMicro: { FREE: 6000, SILVER: 5000, GOLD: 4000 }, desc: 'USAspending.gov v2 prime contracts (Types A–D), incumbent vendors, awarding agencies, signed USD totals & NAICS/PSC codes.', sample: { startDate: '2025-10-01', endDate: '2025-10-31', naicsCodes: ['541511'], maxRows: 25 } },
+      { slug: 'npm-pypi-package-metadata-intel', title: 'npm & PyPI Package Metadata Intel', wave: 2, live: false, event: 'package-version', startFeeMicro: 0, pricesMicro: { FREE: 5000, SILVER: 4000, GOLD: 3000 }, desc: 'Official npm Registry & PyPI JSON metadata: resolved versions, licenses, runtime constraints, dependency counts, deprecations & yanked flags.', sample: { packages: ['npm:apify', 'pypi:fastapi'], maxRows: 25 } },
+      { slug: 'saas-vendor-status-monitor', title: 'SaaS Vendor Status & Incident Monitor', wave: 2, live: false, event: 'vendor-status', startFeeMicro: 0, pricesMicro: { FREE: 10000, SILVER: 8000, GOLD: 7000 }, desc: 'Real-time uptime, degraded leaf components, unresolved incidents & maintenance across 18 public Statuspage v2 feeds.', sample: { statusPageOrigins: ['https://www.githubstatus.com', 'https://www.cloudflarestatus.com', 'https://www.vercel-status.com'], maxRows: 10 } },
+      { slug: 'clinical-trial-sponsor-registry-intel', title: 'ClinicalTrials.gov Sponsor Registry', wave: 2, live: false, event: 'trial-record', startFeeMicro: 0, pricesMicro: { FREE: 6000, SILVER: 5000, GOLD: 4000 }, desc: 'Official ClinicalTrials.gov v2 sponsor portfolios, lead-sponsor exact matching, recruiting statuses & phases.', sample: { sponsorQuery: 'Moderna', statuses: ['RECRUITING', 'ACTIVE_NOT_RECRUITING'], maxRows: 25 } }
+    ];
+
+    const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Meta-ExternalAgent'];
+
+    let activeTab = 'cursor';
+    const selectedSlugs = new Set(ACTORS.filter(a => a.live).map(a => a.slug));
+
+    function fmtUsd(micro) {
+      return '$' + (micro / 1e6).toFixed(micro > 0 && micro < 10000 ? 4 : 2);
+    }
+
+    function renderCatalog() {
+      const tbody = document.getElementById('catalog-rows');
+      tbody.innerHTML = '';
+      for (const a of ACTORS) {
+        const tr = document.createElement('tr');
+        const tdName = document.createElement('td');
+        const link = document.createElement('a');
+        link.href = 'https://apify.com/booming_tuxedo/' + a.slug;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = a.title;
+        const strong = document.createElement('strong');
+        strong.appendChild(link);
+        tdName.appendChild(strong);
+
+        const tdStatus = document.createElement('td');
+        const tag = document.createElement('span');
+        tag.className = 'tag ' + (a.live ? 'tag-live' : 'tag-soon');
+        tag.textContent = a.live ? 'LIVE' : 'NOV 30';
+        tdStatus.appendChild(tag);
+
+        const tdPrice = document.createElement('td');
+        tdPrice.textContent = '$' + (a.pricesMicro.FREE / 1000).toFixed(0) + ' → $' + (a.pricesMicro.GOLD / 1000).toFixed(a.pricesMicro.GOLD % 1000 ? 1 : 0) + ' / 1k';
+
+        const tdDesc = document.createElement('td');
+        tdDesc.textContent = a.desc;
+
+        tr.append(tdName, tdStatus, tdPrice, tdDesc);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderChecks() {
+      const wrap = document.getElementById('actor-checks');
+      wrap.innerHTML = '';
+      for (const a of ACTORS) {
+        const label = document.createElement('label');
+        label.className = 'check-item' + (a.live ? '' : ' disabled');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = selectedSlugs.has(a.slug);
+        cb.disabled = !a.live;
+        cb.onchange = () => {
+          if (cb.checked) selectedSlugs.add(a.slug); else selectedSlugs.delete(a.slug);
+          renderSnippet();
+        };
+        const box = document.createElement('div');
+        const title = document.createElement('div');
+        title.style.fontWeight = '600';
+        title.style.color = 'var(--text)';
+        title.textContent = a.title + ' ';
+        const tag = document.createElement('span');
+        tag.className = 'tag ' + (a.live ? 'tag-live' : 'tag-soon');
+        tag.textContent = a.live ? 'LIVE' : 'NOV 30';
+        title.appendChild(tag);
+        const sub = document.createElement('div');
+        sub.style.color = 'var(--muted)';
+        sub.style.fontSize = '0.78rem';
+        sub.textContent = '$' + (a.pricesMicro.FREE / 1000).toFixed(0) + '/1k ' + a.event;
+        box.append(title, sub);
+        label.append(cb, box);
+        wrap.appendChild(label);
+      }
+    }
+
+    function getMcpUrl() {
+      const slugs = Array.from(selectedSlugs).sort();
+      if (!slugs.length) return '';
+      return 'https://mcp.apify.com/?tools=' + slugs.map(s => 'booming_tuxedo/' + s).join(',');
+    }
+
+    function renderSnippet() {
+      const out = document.getElementById('mcp-output');
+      const url = getMcpUrl();
+      if (!url) {
+        out.textContent = 'Select at least one LIVE Actor above to generate a Remote MCP config or REST snippet.';
+        return;
+      }
+      const firstSlug = Array.from(selectedSlugs).sort()[0];
+      const actor = ACTORS.find(a => a.slug === firstSlug);
+      const sampleJson = JSON.stringify(actor.sample);
+      let txt = '';
+      if (activeTab === 'cursor') {
+        txt = JSON.stringify({ mcpServers: { 'apify-b2b': { type: 'http', url } } }, null, 2);
+      } else if (activeTab === 'vscode') {
+        txt = JSON.stringify({ servers: { 'apify-b2b': { type: 'http', url } } }, null, 2);
+      } else if (activeTab === 'windsurf') {
+        txt = JSON.stringify({ mcpServers: { 'apify-b2b': { serverUrl: url } } }, null, 2);
+      } else if (activeTab === 'claude-cli') {
+        txt = `claude mcp add --transport http apify-b2b "${url}"`;
+      } else if (activeTab === 'claude-url') {
+        txt = url;
+      } else if (activeTab === 'curl') {
+        txt = `curl -sS --fail-with-body -X POST \\\n  "https://api.apify.com/v2/acts/booming_tuxedo~${actor.slug}/run-sync-get-dataset-items?maxTotalChargeUsd=0.10" \\\n  -H "Authorization: Bearer $APIFY_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  --data-raw '${sampleJson}'`;
+      } else if (activeTab === 'node') {
+        txt = `const res = await fetch(\n  "https://api.apify.com/v2/acts/booming_tuxedo~${actor.slug}/run-sync-get-dataset-items?maxTotalChargeUsd=0.10",\n  {\n    method: "POST",\n    headers: { Authorization: \`Bearer \${process.env.APIFY_TOKEN}\`, "Content-Type": "application/json" },\n    body: JSON.stringify(${sampleJson}),\n    signal: AbortSignal.timeout(60000)\n  }\n);\nif (!res.ok) throw new Error(\`HTTP \${res.status}: \${await res.text()}\`);\nconsole.log(await res.json());`;
+      }
+      out.textContent = txt;
+    }
+
+    function initCalculator() {
+      const sel = document.getElementById('calc-actor');
+      for (const a of ACTORS) {
+        const opt = document.createElement('option');
+        opt.value = a.slug;
+        opt.textContent = `${a.title} (${a.live ? 'LIVE' : 'Nov 30'})`;
+        sel.appendChild(opt);
+      }
+      const update = () => {
+        const a = ACTORS.find(x => x.slug === sel.value) || ACTORS[0];
+        const qty = Math.max(0, Math.min(1000000, parseInt(document.getElementById('calc-qty').value || '0', 10) || 0));
+        const tier = document.getElementById('calc-tier').value;
+        const unitMicro = a.pricesMicro[tier];
+        const totalMicro = (qty > 0 ? a.startFeeMicro : 0) + qty * unitMicro;
+        document.getElementById('kpi-total').textContent = fmtUsd(totalMicro);
+        document.getElementById('kpi-unit').textContent = `$${(unitMicro / 1000).toFixed(unitMicro % 1000 ? 2 : 0)} / 1,000 ${a.event}`;
+        const covered = totalMicro <= 5000000;
+        document.getElementById('kpi-free').textContent = covered ? 'Yes' : 'Over $5';
+        document.getElementById('kpi-free-sub').textContent = covered ? `${fmtUsd(5000000 - totalMicro)} free credit left` : `~$${((totalMicro - 5000000)/1e6).toFixed(2)} above free credit`;
+        document.getElementById('kpi-clay').textContent = '$' + (qty * 0.50).toFixed(2);
+      };
+      sel.onchange = update;
+      document.getElementById('calc-qty').oninput = update;
+      document.getElementById('calc-tier').onchange = update;
+      update();
+    }
+
+    function parseRobots(text) {
+      const groups = [];
+      let current = null;
+      let sawRule = false;
+      for (const rawLine of text.split(/\r?\n/)) {
+        const line = rawLine.replace(/#.*$/, '').trim();
+        if (!line) continue;
+        const idx = line.indexOf(':');
+        if (idx === -1) continue;
+        const key = line.slice(0, idx).trim().toLowerCase();
+        const val = line.slice(idx + 1).trim();
+        if (key === 'user-agent') {
+          if (!current || sawRule) { current = { agents: [], rules: [] }; groups.push(current); sawRule = false; }
+          if (val) current.agents.push(val.toLowerCase());
+        } else if ((key === 'allow' || key === 'disallow') && current) {
+          sawRule = true;
+          if (val !== '') current.rules.push({ type: key, pattern: val });
+        }
+      }
+      return groups;
+    }
+
+    function matchesPattern(path, pattern) {
+      const endAnchor = pattern.endsWith('$');
+      const clean = endAnchor ? pattern.slice(0, -1) : pattern;
+      const escaped = clean.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+      const re = new RegExp('^' + escaped + (endAnchor ? '$' : ''));
+      return re.test(path);
+    }
+
+    function evalBot(groups, bot, path) {
+      const b = bot.toLowerCase();
+      let matchedGroups = groups.filter(g => g.agents.some(a => a === b));
+      let groupLabel = bot;
+      if (!matchedGroups.length) {
+        matchedGroups = groups.filter(g => g.agents.includes('*'));
+        groupLabel = '*';
+      }
+      if (!matchedGroups.length) return { allowed: true, rule: 'No matching group (default Allow)' };
+      let best = null;
+      for (const g of matchedGroups) {
+        for (const r of g.rules) {
+          if (matchesPattern(path, r.pattern)) {
+            const len = r.pattern.length;
+            if (!best || len > best.len || (len === best.len && r.type === 'allow')) {
+              best = { type: r.type, pattern: r.pattern, len };
+            }
+          }
+        }
+      }
+      if (!best) return { allowed: true, rule: `User-agent: ${groupLabel} (no disallow match)` };
+      return { allowed: best.type === 'allow', rule: `${groupLabel} → ${best.type === 'allow' ? 'Allow' : 'Disallow'}: ${best.pattern}` };
+    }
+
+    function runRobotsEval() {
+      const text = document.getElementById('robots-input').value;
+      const rawPath = document.getElementById('test-path').value.trim() || '/';
+      const path = rawPath.startsWith('/') ? rawPath : '/' + rawPath;
+      const groups = parseRobots(text);
+      const tbody = document.getElementById('robots-results');
+      tbody.innerHTML = '';
+      let allowedCount = 0;
+      for (const bot of AI_BOTS) {
+        const res = evalBot(groups, bot, path);
+        if (res.allowed) allowedCount++;
+        const tr = document.createElement('tr');
+        const tdBot = document.createElement('td');
+        const strong = document.createElement('strong');
+        strong.textContent = bot;
+        tdBot.appendChild(strong);
+        const tdVerdict = document.createElement('td');
+        const span = document.createElement('span');
+        span.className = 'tag ' + (res.allowed ? 'tag-allow' : 'tag-block');
+        span.textContent = res.allowed ? 'ALLOW' : 'DISALLOW';
+        tdVerdict.appendChild(span);
+        const tdRule = document.createElement('td');
+        tdRule.style.fontFamily = 'var(--mono)';
+        tdRule.style.fontSize = '0.78rem';
+        tdRule.textContent = res.rule;
+        tr.append(tdBot, tdVerdict, tdRule);
+        tbody.appendChild(tr);
+      }
+      document.getElementById('robots-summary').textContent = `Path "${path}": ${allowedCount}/10 AI crawlers allowed, ${10 - allowedCount}/10 blocked (RFC 9309 longest-match precedence).`;
+    }
+
+    document.getElementById('client-tabs').onclick = (e) => {
+      if (!e.target.dataset.tab) return;
+      activeTab = e.target.dataset.tab;
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === activeTab));
+      renderSnippet();
+    };
+
+    document.getElementById('copy-mcp-btn').onclick = () => {
+      navigator.clipboard.writeText(document.getElementById('mcp-output').textContent);
+      const btn = document.getElementById('copy-mcp-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 1500);
+    };
+
+    document.getElementById('download-mcp-btn').onclick = () => {
+      const txt = document.getElementById('mcp-output').textContent;
+      const ext = ['cursor','vscode','windsurf'].includes(activeTab) ? 'mcp.json' : 'apify-b2b-snippet.txt';
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = ext;
+      a.click();
+    };
+
+    document.getElementById('load-sample-open').onclick = () => {
+      document.getElementById('robots-input').value = "User-agent: *\nAllow: /\nDisallow: /admin/\n\nUser-agent: GPTBot\nAllow: /docs/\nDisallow: /private/\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: ClaudeBot\nAllow: /docs/\nDisallow: /app/";
+      runRobotsEval();
+    };
+    document.getElementById('load-sample-strict').onclick = () => {
+      document.getElementById('robots-input').value = "User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /";
+      runRobotsEval();
+    };
+    document.getElementById('analyze-robots-btn').onclick = runRobotsEval;
+    document.getElementById('gen-llms-btn').onclick = () => {
+      const path = document.getElementById('test-path').value.trim() || '/docs/api';
+      const llms = `# Your Brand Name\n\n> Concise one-sentence summary of what your product does, who it serves, and core pricing.\n\n## Core Documentation\n- [API Overview](https://example.com${path}): Primary developer documentation and quickstart.\n- [Pricing & Plans](https://example.com/pricing): Transparent plan tiers and limits.\n- [Changelog](https://example.com/changelog): Recent product updates and releases.\n\n## Optional\n- [Status Page](https://status.example.com): Real-time uptime and incidents.\n`;
+      document.getElementById('llms-output').textContent = llms;
+      document.getElementById('llms-box').style.display = 'block';
+    };
+    document.getElementById('copy-llms-btn').onclick = () => {
+      navigator.clipboard.writeText(document.getElementById('llms-output').textContent);
+      const b = document.getElementById('copy-llms-btn');
+      b.textContent = 'Copied!';
+      setTimeout(() => b.textContent = 'Copy', 1500);
+    };
+    document.getElementById('download-llms-btn').onclick = () => {
+      const blob = new Blob([document.getElementById('llms-output').textContent], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'llms.txt';
+      a.click();
+    };
+
+    renderCatalog();
+    renderChecks();
+    renderSnippet();
+    initCalculator();
+    runRobotsEval();
+  </script>
+</body>
+</html>

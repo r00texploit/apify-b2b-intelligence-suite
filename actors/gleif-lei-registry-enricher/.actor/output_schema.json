@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GLEIF LEI Registry Enricher Output",
+  "description": "Deduplicated global corporate LEI records dataset and structured RUN_SUMMARY diagnostics.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "LEI Records Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary (KV Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

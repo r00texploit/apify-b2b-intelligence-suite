@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "name": "clinical-trial-sponsor-registry-intel",
+  "title": "ClinicalTrials.gov Sponsor Portfolio & Study Status Intel",
+  "description": "Track biopharma and institutional sponsor portfolios, clinical trial phases, recruiting status & update dates directly from the official ClinicalTrials.gov v2 API. Zero proxies, n8n & MCP ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Clinical Trial Sponsor Studies",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "rowId",
+              "nctId",
+              "leadSponsor",
+              "overallStatus",
+              "phases",
+              "studyType",
+              "lastUpdatePostedDate",
+              "briefTitle",
+              "studyUrl"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

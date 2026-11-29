@@ -1,0 +1,51 @@
+{
+  "title": "SaaS Vendor Status Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "statusPageOrigins": {
+      "title": "Approved Statuspage v2 Origins",
+      "type": "array",
+      "description": "1–30 curated HTTPS Statuspage v2 origins (no path/query/port). Supported: Atlassian, GitHub, Cloudflare, Vercel, Discord, Reddit, Twilio, Figma, npm, DigitalOcean, Sentry, HashiCorp, Dropbox, Snowflake, MongoDB, HubSpot, Netlify, Render.",
+      "editor": "stringList",
+      "prefill": [
+        "https://status.atlassian.com",
+        "https://www.githubstatus.com",
+        "https://www.cloudflarestatus.com",
+        "https://www.vercel-status.com"
+      ],
+      "default": [
+        "https://status.atlassian.com",
+        "https://www.githubstatus.com",
+        "https://www.cloudflarestatus.com",
+        "https://www.vercel-status.com"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "includeScheduledMaintenance": {
+      "title": "Include Scheduled Maintenance Counts",
+      "type": "boolean",
+      "description": "When enabled, populates activeMaintenanceCount (in_progress/verifying) and scheduledMaintenanceCount. When false, emits null.",
+      "default": true
+    },
+    "maxRows": {
+      "title": "Max Vendor Snapshots",
+      "type": "integer",
+      "description": "Maximum unique vendor status snapshots emitted per run (1–30).",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 30
+    },
+    "requestTimeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request timeout through completion of body read in milliseconds (2000–15000).",
+      "default": 8000,
+      "minimum": 2000,
+      "maximum": 15000
+    }
+  },
+  "required": ["statusPageOrigins"]
+}

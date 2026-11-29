@@ -283,5 +283,292 @@
       "maxLinksToCheckPerPage": 25,
       "concurrency": 8
     }
+  },
+  {
+    "actorSlug": "gleif-lei-registry-enricher",
+    "actorId": "NzdciTmS50LNVUvMG",
+    "taskName": "gleif-fortune-500-lei-lookup",
+    "title": "Big Tech Exact LEI Verification (Apple, Microsoft, NVIDIA)",
+    "description": "Exact ISO 17442 LEI lookup for major US public issuers with legal/HQ addresses and renewal dates.",
+    "input": {
+      "leis": [
+        "HWUPKR0MPOU8FGXBT394",
+        "INR2EJN1ERAN0W5ZP974"
+      ],
+      "legalNames": [
+        "NVIDIA Corporation"
+      ],
+      "country": "US",
+      "maxMatchesPerName": 2,
+      "maxRows": 10,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "gleif-lei-registry-enricher",
+    "actorId": "NzdciTmS50LNVUvMG",
+    "taskName": "gleif-eu-enterprise-name-search",
+    "title": "European Corporate Entity Search (DE)",
+    "description": "Search official GLEIF legal entities for SAP SE and Siemens with registry authority IDs and ELF legal forms.",
+    "input": {
+      "leis": [],
+      "legalNames": [
+        "SAP SE",
+        "Siemens Aktiengesellschaft"
+      ],
+      "country": "DE",
+      "maxMatchesPerName": 3,
+      "maxRows": 15,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "gleif-lei-registry-enricher",
+    "actorId": "NzdciTmS50LNVUvMG",
+    "taskName": "gleif-fintech-kyb-screening",
+    "title": "Fintech & Payments KYB Entity Screening",
+    "description": "Resolve global legal entity candidates for Stripe and PayPal subsidiaries with separate entity vs LEI registration status.",
+    "input": {
+      "leis": [],
+      "legalNames": [
+        "Stripe",
+        "PayPal"
+      ],
+      "maxMatchesPerName": 5,
+      "maxRows": 20,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "us-federal-contract-award-intel",
+    "actorId": "7udjeZ98G3dV2Hjkd",
+    "taskName": "usaspending-it-software-naics-5415",
+    "title": "Federal IT & Software Services Awards (NAICS 5415)",
+    "description": "Top US federal prime contracts in computer systems design & custom programming sorted by award value.",
+    "input": {
+      "startDate": "2025-10-01",
+      "endDate": "2025-10-31",
+      "naicsCodes": [
+        "541511",
+        "541512",
+        "541519"
+      ],
+      "sortBy": "amount",
+      "maxRows": 50,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "us-federal-contract-award-intel",
+    "actorId": "7udjeZ98G3dV2Hjkd",
+    "taskName": "usaspending-cloud-hosting-naics-5182",
+    "title": "Federal Cloud & Data Hosting Incumbents (NAICS 518210)",
+    "description": "Discover incumbent vendors winning federal cloud infrastructure and data processing contracts.",
+    "input": {
+      "startDate": "2025-10-01",
+      "endDate": "2025-12-31",
+      "naicsCodes": [
+        "518210"
+      ],
+      "sortBy": "amount",
+      "maxRows": 50,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "us-federal-contract-award-intel",
+    "actorId": "7udjeZ98G3dV2Hjkd",
+    "taskName": "usaspending-newest-pro-services",
+    "title": "Newest Professional & Consulting Awards (NAICS 54)",
+    "description": "Pull the most recently started federal professional services prime contracts across all agencies.",
+    "input": {
+      "startDate": "2025-10-01",
+      "endDate": "2025-10-31",
+      "naicsCodes": [
+        "54"
+      ],
+      "sortBy": "startDate",
+      "maxRows": 50,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "npm-pypi-package-metadata-intel",
+    "actorId": "v7p6Hhhr09BCrpHiU",
+    "taskName": "pkg-ai-python-stack-audit",
+    "title": "Python AI & Data Stack License & Release Audit",
+    "description": "Enrich core Python AI/web packages (openai, pydantic, fastapi, requests, httpx) with licenses, Python constraints, and yanked status.",
+    "input": {
+      "packages": [
+        "pypi:openai",
+        "pypi:pydantic",
+        "pypi:fastapi",
+        "pypi:requests",
+        "pypi:httpx"
+      ],
+      "maxRows": 25,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "npm-pypi-package-metadata-intel",
+    "actorId": "v7p6Hhhr09BCrpHiU",
+    "taskName": "pkg-node-web-sbom-check",
+    "title": "Node.js Web Stack SBOM & License Inventory",
+    "description": "Check latest versions, licenses, engines.node, dependency counts, and deprecation notices for core npm libraries.",
+    "input": {
+      "packages": [
+        "npm:next",
+        "npm:react",
+        "npm:express",
+        "npm:axios",
+        "npm:zod",
+        "npm:@types/node@22.0.0"
+      ],
+      "maxRows": 25,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "npm-pypi-package-metadata-intel",
+    "actorId": "v7p6Hhhr09BCrpHiU",
+    "taskName": "pkg-pinned-release-verification",
+    "title": "Pinned npm + PyPI Exact Version Verification",
+    "description": "Verify exact pinned dependency versions across npm and PyPI for compliance and artifact upload timestamps.",
+    "input": {
+      "packages": [
+        "npm:lodash@4.17.21",
+        "npm:typescript@5.7.2",
+        "pypi:requests==2.32.5",
+        "pypi:urllib3==2.2.3"
+      ],
+      "maxRows": 25,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "saas-vendor-status-monitor",
+    "actorId": "pAm15NML2PDartGUe",
+    "taskName": "status-core-cloud-dev-stack",
+    "title": "Core Dev & Cloud Infrastructure Health (6 Vendors)",
+    "description": "Snapshot live uptime, degraded components, and unresolved incidents for GitHub, Cloudflare, Vercel, Atlassian, npm, and Sentry.",
+    "input": {
+      "statusPageOrigins": [
+        "https://www.githubstatus.com",
+        "https://www.cloudflarestatus.com",
+        "https://www.vercel-status.com",
+        "https://status.atlassian.com",
+        "https://status.npmjs.org",
+        "https://status.sentry.io"
+      ],
+      "includeScheduledMaintenance": true,
+      "maxRows": 10,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "saas-vendor-status-monitor",
+    "actorId": "pAm15NML2PDartGUe",
+    "taskName": "status-data-comms-enterprise",
+    "title": "Enterprise Data & Comms SaaS Monitor (5 Vendors)",
+    "description": "Monitor Snowflake, MongoDB Cloud, Twilio, HubSpot, and HashiCorp Services for incidents and active maintenance.",
+    "input": {
+      "statusPageOrigins": [
+        "https://status.snowflake.com",
+        "https://status.mongodb.com",
+        "https://status.twilio.com",
+        "https://status.hubspot.com",
+        "https://status.hashicorp.com"
+      ],
+      "includeScheduledMaintenance": true,
+      "maxRows": 10,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "saas-vendor-status-monitor",
+    "actorId": "pAm15NML2PDartGUe",
+    "taskName": "status-all-18-verified-vendors",
+    "title": "Full 18-Vendor Curated SaaS Uptime Sweep",
+    "description": "Single-run snapshot across all 18 publisher-verified Statuspage v2 feeds.",
+    "input": {
+      "statusPageOrigins": [
+        "https://status.atlassian.com",
+        "https://www.githubstatus.com",
+        "https://www.cloudflarestatus.com",
+        "https://www.vercel-status.com",
+        "https://discordstatus.com",
+        "https://www.redditstatus.com",
+        "https://status.twilio.com",
+        "https://status.figma.com",
+        "https://status.npmjs.org",
+        "https://status.digitalocean.com",
+        "https://status.sentry.io",
+        "https://status.hashicorp.com",
+        "https://status.dropbox.com",
+        "https://status.snowflake.com",
+        "https://status.mongodb.com",
+        "https://status.hubspot.com",
+        "https://www.netlifystatus.com",
+        "https://status.render.com"
+      ],
+      "includeScheduledMaintenance": true,
+      "maxRows": 30,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "clinical-trial-sponsor-registry-intel",
+    "actorId": "gi5ra0YCgeTdow60y",
+    "taskName": "ctgov-pfizer-active-pipeline",
+    "title": "Pfizer Active & Recruiting Clinical Portfolio",
+    "description": "Exact lead-sponsor ClinicalTrials.gov feed of Pfizer recruiting and active studies updated since 2025-01-01.",
+    "input": {
+      "sponsorQuery": "Pfizer",
+      "leadSponsorExactName": "Pfizer",
+      "statuses": [
+        "RECRUITING",
+        "ACTIVE_NOT_RECRUITING"
+      ],
+      "lastUpdateFrom": "2025-01-01",
+      "maxRows": 50,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "clinical-trial-sponsor-registry-intel",
+    "actorId": "gi5ra0YCgeTdow60y",
+    "taskName": "ctgov-moderna-recent-updates",
+    "title": "Moderna Clinical Trial Portfolio Updates",
+    "description": "Track Moderna recruiting, active, and recently completed studies with phases and canonical ClinicalTrials.gov links.",
+    "input": {
+      "sponsorQuery": "Moderna",
+      "statuses": [
+        "RECRUITING",
+        "ACTIVE_NOT_RECRUITING",
+        "COMPLETED"
+      ],
+      "lastUpdateFrom": "2025-01-01",
+      "maxRows": 50,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "clinical-trial-sponsor-registry-intel",
+    "actorId": "gi5ra0YCgeTdow60y",
+    "taskName": "ctgov-eli-lilly-recruiting",
+    "title": "Eli Lilly Recruiting & Upcoming Trials",
+    "description": "Monitor Eli Lilly recruiting and not-yet-recruiting clinical studies for biopharma competitive intelligence.",
+    "input": {
+      "sponsorQuery": "Eli Lilly and Company",
+      "leadSponsorExactName": "Eli Lilly and Company",
+      "statuses": [
+        "RECRUITING",
+        "NOT_YET_RECRUITING"
+      ],
+      "lastUpdateFrom": "2025-01-01",
+      "maxRows": 50,
+      "requestTimeoutMs": 8000
+    }
   }
 ]

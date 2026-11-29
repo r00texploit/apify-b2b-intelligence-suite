@@ -1,0 +1,59 @@
+{
+  "title": "US Federal Contract Award Intel Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startDate": {
+      "title": "Activity Window Start Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Inclusive start date of the USAspending search activity window (earliest 2007-10-01).",
+      "editor": "textfield",
+      "prefill": "2025-10-01",
+      "default": "2025-10-01"
+    },
+    "endDate": {
+      "title": "Activity Window End Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Inclusive end date of the search window (1–366 days inclusive from startDate).",
+      "editor": "textfield",
+      "prefill": "2025-10-31",
+      "default": "2025-10-31"
+    },
+    "naicsCodes": {
+      "title": "NAICS Code Prefixes",
+      "type": "array",
+      "description": "Optional list of up to 20 digit-only NAICS prefixes (2–6 digits, e.g., 54, 541511, 518210). Leave empty for all industries.",
+      "editor": "stringList",
+      "prefill": ["54"],
+      "default": ["54"],
+      "items": {
+        "type": "string"
+      }
+    },
+    "sortBy": {
+      "title": "Sort Order (Descending)",
+      "type": "string",
+      "description": "Sort prime contract awards descending by total award amount or contract start date.",
+      "enum": ["amount", "startDate"],
+      "enumTitles": ["Award Amount (High to Low)", "Start Date (Newest First)"],
+      "default": "amount"
+    },
+    "maxRows": {
+      "title": "Max Contract Awards",
+      "type": "integer",
+      "description": "Maximum unique contract award rows emitted (1–1000).",
+      "default": 250,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "requestTimeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request timeout through completion of body read in milliseconds (2000–15000).",
+      "default": 8000,
+      "minimum": 2000,
+      "maximum": 15000
+    }
+  },
+  "required": ["startDate", "endDate"]
+}

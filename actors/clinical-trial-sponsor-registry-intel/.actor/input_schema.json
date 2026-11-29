@@ -1,0 +1,57 @@
+{
+  "title": "ClinicalTrials.gov Sponsor Portfolio Intel Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sponsorQuery": {
+      "title": "Sponsor Search Expression",
+      "type": "string",
+      "description": "Sponsor search query (2–160 characters) passed to ClinicalTrials.gov query.spons (e.g., Pfizer, Moderna, Roche).",
+      "editor": "textfield",
+      "prefill": "Pfizer",
+      "default": "Pfizer"
+    },
+    "leadSponsorExactName": {
+      "title": "Lead Sponsor Exact Name Filter (Optional)",
+      "type": "string",
+      "description": "Optional case-insensitive exact match on LeadSponsorName after whitespace normalization to exclude collaborators/affiliates.",
+      "editor": "textfield",
+      "prefill": "Pfizer"
+    },
+    "statuses": {
+      "title": "Study Status Filter",
+      "type": "array",
+      "description": "Up to 8 supported ClinicalTrials.gov statuses (NOT_YET_RECRUITING, RECRUITING, ENROLLING_BY_INVITATION, ACTIVE_NOT_RECRUITING, SUSPENDED, TERMINATED, COMPLETED, WITHDRAWN). Leave empty for all.",
+      "editor": "stringList",
+      "prefill": ["RECRUITING", "ACTIVE_NOT_RECRUITING"],
+      "default": ["RECRUITING", "ACTIVE_NOT_RECRUITING"],
+      "items": {
+        "type": "string"
+      }
+    },
+    "lastUpdateFrom": {
+      "title": "Last Update Posted From (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional inclusive ISO calendar start date for LastUpdatePostDate (at or before today UTC).",
+      "editor": "textfield",
+      "prefill": "2025-01-01"
+    },
+    "maxRows": {
+      "title": "Max Study Records",
+      "type": "integer",
+      "description": "Maximum unique clinical study records emitted (1–1000).",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "requestTimeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request timeout through completion of body read in milliseconds (2000–15000).",
+      "default": 8000,
+      "minimum": 2000,
+      "maximum": 15000
+    }
+  },
+  "required": ["sponsorQuery"]
+}

@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US Federal Contract Award Intel Output",
+  "description": "Structured US federal prime contract awards dataset and RUN_SUMMARY diagnostics.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Contract Awards Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary (KV Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

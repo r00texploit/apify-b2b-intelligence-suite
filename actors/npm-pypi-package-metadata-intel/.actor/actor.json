@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "name": "npm-pypi-package-metadata-intel",
+  "title": "npm & PyPI Package Release and Dependency Metadata",
+  "description": "Enrich npm and PyPI dependency inventories with resolved versions, declared licenses, Node/Python runtime constraints, dependency counts, deprecation notices, yanked flags & upload timestamps directly from official public registries. Zero proxies, n8n & MCP ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Package Release Metadata",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "rowId",
+              "ecosystem",
+              "packageName",
+              "resolvedVersion",
+              "licenseDeclared",
+              "runtimeConstraint",
+              "dependencyCount",
+              "deprecatedMessage",
+              "allFilesYanked",
+              "artifactFirstUploadedAt",
+              "packageUrl"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

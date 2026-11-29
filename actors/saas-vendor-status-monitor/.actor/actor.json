@@ -1,0 +1,43 @@
+{
+  "actorSpecification": 1,
+  "name": "saas-vendor-status-monitor",
+  "title": "SaaS Vendor Status & Incident Snapshot Monitor",
+  "description": "Monitor real-time SaaS vendor uptime, degraded leaf components, unresolved incidents & scheduled maintenance across 18 verified public Statuspage v2 feeds (GitHub, Cloudflare, Atlassian, Vercel, Snowflake, Twilio, Sentry & more). Zero proxies, n8n & MCP ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "SaaS Vendor Status Snapshots",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "rowId",
+              "vendorKey",
+              "pageName",
+              "overallIndicator",
+              "overallDescription",
+              "componentCount",
+              "affectedComponentCount",
+              "unresolvedIncidentCount",
+              "activeMaintenanceCount",
+              "latestIncidentName",
+              "latestIncidentImpact",
+              "observedAt"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

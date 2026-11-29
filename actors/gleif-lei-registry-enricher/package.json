@@ -1,0 +1,16 @@
+{
+  "name": "gleif-lei-registry-enricher",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Keyless GLEIF LEI lookup and global corporate entity registry enricher.",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

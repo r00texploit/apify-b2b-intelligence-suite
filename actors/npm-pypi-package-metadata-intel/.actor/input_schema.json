@@ -1,0 +1,35 @@
+{
+  "title": "npm & PyPI Package Metadata Intel Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "packages": {
+      "title": "Packages (npm & PyPI)",
+      "type": "array",
+      "description": "1–150 package specifiers using npm:name, npm:name@exactVersion, pypi:name, or pypi:name==exactVersion (no version ranges).",
+      "editor": "stringList",
+      "prefill": ["npm:lodash", "npm:@types/node@22.0.0", "pypi:requests", "pypi:pydantic"],
+      "default": ["npm:lodash", "npm:@types/node@22.0.0", "pypi:requests", "pypi:pydantic"],
+      "items": {
+        "type": "string"
+      }
+    },
+    "maxRows": {
+      "title": "Max Package Rows",
+      "type": "integer",
+      "description": "Maximum unique resolved package-version rows emitted (1–150).",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 150
+    },
+    "requestTimeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request timeout through completion of body read in milliseconds (2000–15000).",
+      "default": 8000,
+      "minimum": 2000,
+      "maximum": 15000
+    }
+  },
+  "required": ["packages"]
+}

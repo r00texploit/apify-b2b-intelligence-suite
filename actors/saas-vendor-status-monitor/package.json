@@ -1,0 +1,16 @@
+{
+  "name": "saas-vendor-status-monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Keyless SaaS vendor health, degraded components, and incident snapshot monitor across verified public Statuspage v2 feeds.",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "actorSpecification": 1,
+  "name": "gleif-lei-registry-enricher",
+  "title": "GLEIF LEI Lookup & Global Company Registry Enricher",
+  "description": "Resolve global corporate legal entities by ISO 17442 LEI or legal name directly from the official GLEIF v1 REST API. Returns legal/HQ addresses, registry authority IDs, legal form codes & renewal status. Zero proxies, n8n & MCP ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "GLEIF LEI Records",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "rowId",
+              "lei",
+              "matchType",
+              "legalName",
+              "legalCountry",
+              "legalCity",
+              "jurisdiction",
+              "registryAuthorityId",
+              "registryEntityId",
+              "entityStatus",
+              "registrationStatus",
+              "nextRenewalAt"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}
