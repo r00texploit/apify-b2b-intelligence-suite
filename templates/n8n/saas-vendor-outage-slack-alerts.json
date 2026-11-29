@@ -1,0 +1,92 @@
+{
+  "name": "SaaS Vendor Outage & Incident Slack Alerts (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## SaaS Vendor Status & Outage Alert Pipeline\n\n**Setup (2 minutes):**\n1. Open **Apify: Poll SaaS Vendor Status** and replace `YOUR_APIFY_TOKEN` in the `Authorization` header (`Bearer YOUR_APIFY_TOKEN`).\n2. Edit your approved Statuspage v2 vendor list in **Vendor Watchlist**.\n3. Connect your **Slack** channel (`YOUR_SLACK_CHANNEL_ID`).\n\n**Tip:** Keep schedule at >=5 min (default 15 min) and one scheduled task per watchlist.\n**Cost:** $0.010/vendor snapshot ($10/1,000 snapshots).",
+        "height": 240,
+        "width": 520,
+        "color": 6
+      },
+      "id": "d4e5f6a7-4001-4000-8000-000000000001",
+      "name": "Setup Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, -60]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "minutes", "minutesInterval": 15 }]
+        }
+      },
+      "id": "d4e5f6a7-4001-4000-8000-000000000002",
+      "name": "Every 15 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    statusPageOrigins: [\n      'https://status.atlassian.com',\n      'https://www.githubstatus.com',\n      'https://www.cloudflarestatus.com',\n      'https://www.vercel-status.com',\n      'https://status.twilio.com',\n      'https://status.snowflake.com'\n    ],\n    includeScheduledMaintenance: true,\n    maxRows: 30,\n    requestTimeoutMs: 8000\n  }\n}];"
+      },
+      "id": "d4e5f6a7-4001-4000-8000-000000000003",
+      "name": "Vendor Watchlist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/booming_tuxedo~saas-vendor-status-monitor/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer YOUR_APIFY_TOKEN" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "d4e5f6a7-4001-4000-8000-000000000004",
+      "name": "Apify: Poll SaaS Vendor Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.filter((item) => {\n  const d = item.json || {};\n  return d.overallIndicator !== 'none' || (d.unresolvedIncidentCount || 0) > 0 || (d.affectedComponentCount || 0) > 0;\n});"
+      },
+      "id": "d4e5f6a7-4001-4000-8000-000000000005",
+      "name": "Filter Degraded or Active Incidents",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [940, 260]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": { "__rl": true, "value": "YOUR_SLACK_CHANNEL_ID", "mode": "id" },
+        "text": "={{ ':rotating_light: *' + $json.pageName + '* status: `' + $json.overallIndicator + '` (' + ($json.overallDescription || 'Degraded') + ')\\n• Affected components: ' + $json.affectedComponentCount + '/' + $json.componentCount + ' | Unresolved incidents: ' + $json.unresolvedIncidentCount + ($json.latestIncidentName ? '\\n• Latest: ' + $json.latestIncidentName + ($json.latestIncidentUrl ? ' (' + $json.latestIncidentUrl + ')' : '') : '') }}"
+      },
+      "id": "d4e5f6a7-4001-4000-8000-000000000006",
+      "name": "Slack: Post Outage Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [1200, 260]
+    }
+  ],
+  "connections": {
+    "Every 15 Minutes": { "main": [[{ "node": "Vendor Watchlist", "type": "main", "index": 0 }]] },
+    "Vendor Watchlist": { "main": [[{ "node": "Apify: Poll SaaS Vendor Status", "type": "main", "index": 0 }]] },
+    "Apify: Poll SaaS Vendor Status": { "main": [[{ "node": "Filter Degraded or Active Incidents", "type": "main", "index": 0 }]] },
+    "Filter Degraded or Active Incidents": { "main": [[{ "node": "Slack: Post Outage Alert", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

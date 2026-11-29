@@ -1,0 +1,85 @@
+{
+  "name": "US Federal Contract Awards & Incumbent Tracker (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## US Federal Contract Awards & Incumbent Tracker\n\n**Setup (2 minutes):**\n1. Open **Apify: Fetch Federal Contract Awards** and replace `YOUR_APIFY_TOKEN` in the `Authorization` header (`Bearer YOUR_APIFY_TOKEN`).\n2. Adjust your target NAICS prefixes (e.g., `541511`, `541512`, `518210`) and `lookbackDays` in **NAICS & Window Config**.\n3. Connect your **Google Sheets** ID (`YOUR_GOOGLE_SHEET_ID`) and **Slack** channel (`YOUR_SLACK_CHANNEL_ID`).\n\n**Upsert Key:** `rowId` (`usaspending:<awardKey>`).\n**Cost:** $0.006/award ($6/1,000 awards, official USAspending.gov v2 API).",
+        "height": 240,
+        "width": 540,
+        "color": 6
+      },
+      "id": "e5f6a7b8-5001-4000-8000-000000000001",
+      "name": "Setup Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, -60]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "0 14 * * 1" }]
+        }
+      },
+      "id": "e5f6a7b8-5001-4000-8000-000000000002",
+      "name": "Weekly Monday GovCon Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const end = new Date();\nconst start = new Date(end.getTime() - 30 * 86400000);\nreturn [{\n  json: {\n    startDate: start.toISOString().slice(0, 10),\n    endDate: end.toISOString().slice(0, 10),\n    naicsCodes: ['541511', '541512', '518210'],\n    sortBy: 'amount',\n    maxRows: 50,\n    requestTimeoutMs: 8000\n  }\n}];"
+      },
+      "id": "e5f6a7b8-5001-4000-8000-000000000003",
+      "name": "NAICS & Window Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/booming_tuxedo~us-federal-contract-award-intel/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer YOUR_APIFY_TOKEN" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": { "timeout": 180000 }
+      },
+      "id": "e5f6a7b8-5001-4000-8000-000000000004",
+      "name": "Apify: Fetch Federal Contract Awards",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 260]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "value": "YOUR_GOOGLE_SHEET_ID", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Sheet1", "mode": "name" },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": ["rowId"]
+        }
+      },
+      "id": "e5f6a7b8-5001-4000-8000-000000000005",
+      "name": "Google Sheets: Upsert by rowId",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [980, 260]
+    }
+  ],
+  "connections": {
+    "Weekly Monday GovCon Check": { "main": [[{ "node": "NAICS & Window Config", "type": "main", "index": 0 }]] },
+    "NAICS & Window Config": { "main": [[{ "node": "Apify: Fetch Federal Contract Awards", "type": "main", "index": 0 }]] },
+    "Apify: Fetch Federal Contract Awards": { "main": [[{ "node": "Google Sheets: Upsert by rowId", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

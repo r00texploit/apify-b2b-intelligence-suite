@@ -17,7 +17,7 @@ jobs:
             echo "Checking $f"
             node --check "$f"
           done
-      - name: Verify actor.json & input_schema.json valid JSON
+      - name: Verify actor.json, input_schema.json & output_schema.json valid JSON
         run: |
           node -e '
             const fs = require("fs");
@@ -25,6 +25,9 @@ jobs:
             for (const d of glob) {
               JSON.parse(fs.readFileSync(`actors/${d}/.actor/actor.json`, "utf8"));
               JSON.parse(fs.readFileSync(`actors/${d}/.actor/input_schema.json`, "utf8"));
+              JSON.parse(fs.readFileSync(`actors/${d}/.actor/output_schema.json`, "utf8"));
               console.log("Valid schemas:", d);
             }
           '
+      - name: Run Wave 2 offline unit and fixture tests
+        run: node --test --test-name-pattern='^(?!Live smoke)' tests/wave2.test.mjs
