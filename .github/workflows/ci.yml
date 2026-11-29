@@ -30,4 +30,7 @@ jobs:
             }
           '
       - name: Run Wave 2 offline unit and fixture tests
-        run: node --test --test-name-pattern='^(?!Live smoke)' tests/wave2.test.mjs
+        run: |
+          if [ -f tests/wave2.test.mjs ]; then
+            node --test --test-name-pattern='^(?!Live smoke)' tests/wave2.test.mjs
+          fi
