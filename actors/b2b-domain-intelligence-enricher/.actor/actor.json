@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "b2b-domain-intelligence-enricher",
-  "title": "B2B Domain Enricher — Contacts, Tech Stack, MX & Jobs",
+  "title": "B2B Company & Domain Enricher — Emails, Tech Stack, MX & Jobs",
   "description": "Flat-rate per-domain B2B enrichment: emails, socials, live MX/SPF/DMARC email score, 38+ tech stack signals, Shopify catalog stats & live ATS open jobs. Zero proxies, MCP & n8n ready.",
   "version": "1.0",
   "meta": {

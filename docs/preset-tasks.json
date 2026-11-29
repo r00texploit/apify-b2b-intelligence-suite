@@ -1,0 +1,287 @@
+[
+  {
+    "actorSlug": "b2b-domain-intelligence-enricher",
+    "actorId": "qcfgGD0GljrFkZk2j",
+    "taskName": "enrich-saas-growth-accounts",
+    "title": "SaaS Growth Accounts — Contacts, Tech Stack & Hiring",
+    "description": "Enrich 4 high-growth SaaS domains (linear.app, vercel.com, posthog.com, apify.com) with emails, MX/SPF/DMARC deliverability score, 38+ tech stack tools, and live ATS open roles.",
+    "input": {
+      "domains": [
+        "linear.app",
+        "vercel.com",
+        "posthog.com",
+        "apify.com"
+      ],
+      "maxSubpagesPerDomain": 3,
+      "checkHiringSignals": true,
+      "checkShopifyCatalog": false,
+      "concurrency": 10,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "b2b-domain-intelligence-enricher",
+    "actorId": "qcfgGD0GljrFkZk2j",
+    "taskName": "enrich-dtc-ecommerce-brands",
+    "title": "DTC Shopify Brands — Emails, Deliverability & Catalog",
+    "description": "Enrich 3 DTC Shopify brands (kith.com, allbirds.com, gymshark.com) with contact emails, social links, email deliverability, tech stack, live hiring, and public Shopify catalog metrics.",
+    "input": {
+      "domains": [
+        "kith.com",
+        "allbirds.com",
+        "gymshark.com"
+      ],
+      "maxSubpagesPerDomain": 3,
+      "checkHiringSignals": true,
+      "checkShopifyCatalog": true,
+      "concurrency": 10,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "b2b-domain-intelligence-enricher",
+    "actorId": "qcfgGD0GljrFkZk2j",
+    "taskName": "audit-b2b-email-deliverability",
+    "title": "B2B Outbound Readiness — MX, SPF & DMARC Audit",
+    "description": "Fast DNS + homepage audit of 4 B2B domains (stripe.com, basecamp.com, hubspot.com, notion.so) checking mail provider, MX, SPF, DMARC, and 0-100 email readiness score.",
+    "input": {
+      "domains": [
+        "stripe.com",
+        "basecamp.com",
+        "hubspot.com",
+        "notion.so"
+      ],
+      "maxSubpagesPerDomain": 1,
+      "checkHiringSignals": false,
+      "checkShopifyCatalog": false,
+      "concurrency": 10,
+      "requestTimeoutMs": 8000
+    }
+  },
+  {
+    "actorSlug": "direct-ats-jobs-feed",
+    "actorId": "080xIS7UxIIw8rbxl",
+    "taskName": "ats-ai-engineering-roles",
+    "title": "AI & Engineering Roles — Live Ashby & Greenhouse Feed",
+    "description": "Pull live engineering and AI open roles directly from official ATS APIs for linear, apify, and anthropic.",
+    "input": {
+      "companies": [
+        "linear",
+        "apify",
+        "anthropic"
+      ],
+      "keywords": [
+        "engineer",
+        "AI",
+        "machine learning"
+      ],
+      "locationFilter": "",
+      "remoteOnly": false,
+      "maxJobsPerCompany": 25
+    }
+  },
+  {
+    "actorSlug": "direct-ats-jobs-feed",
+    "actorId": "080xIS7UxIIw8rbxl",
+    "taskName": "ats-remote-saas-jobs",
+    "title": "Remote SaaS Open Roles — Direct ATS Feed",
+    "description": "Extract remote-only open roles directly from official ATS career boards for linear, apify, and posthog.",
+    "input": {
+      "companies": [
+        "linear",
+        "apify",
+        "posthog"
+      ],
+      "keywords": [],
+      "locationFilter": "",
+      "remoteOnly": true,
+      "maxJobsPerCompany": 25
+    }
+  },
+  {
+    "actorSlug": "direct-ats-jobs-feed",
+    "actorId": "080xIS7UxIIw8rbxl",
+    "taskName": "ats-sales-gtm-hiring-signals",
+    "title": "Sales & GTM Hiring Intent — Live AE/SDR Signals",
+    "description": "Monitor live sales, account executive, growth, and marketing openings at stripe, vercel, and gymshark as B2B outbound intent signals.",
+    "input": {
+      "companies": [
+        "stripe",
+        "vercel",
+        "gymshark"
+      ],
+      "keywords": [
+        "sales",
+        "account executive",
+        "growth",
+        "marketing"
+      ],
+      "locationFilter": "",
+      "remoteOnly": false,
+      "maxJobsPerCompany": 25
+    }
+  },
+  {
+    "actorSlug": "sec-edgar-filings-financials-api",
+    "actorId": "Qdp75ta9Bqi4WRVGN",
+    "taskName": "sec-big-tech-10k-10q",
+    "title": "Big Tech 10-K & 10-Q Filings + XBRL Financials",
+    "description": "Fetch the 4 most recent 10-K and 10-Q filings plus latest US-GAAP XBRL Revenue, Net Income, Assets, and Cash for AAPL, MSFT, NVDA, and GOOGL.",
+    "input": {
+      "tickers": [
+        "AAPL",
+        "MSFT",
+        "NVDA",
+        "GOOGL"
+      ],
+      "formTypes": [
+        "10-K",
+        "10-Q"
+      ],
+      "maxFilingsPerCompany": 4,
+      "includeKeyFinancials": true
+    }
+  },
+  {
+    "actorSlug": "sec-edgar-filings-financials-api",
+    "actorId": "Qdp75ta9Bqi4WRVGN",
+    "taskName": "sec-material-events-8k-alerts",
+    "title": "Material Event 8-K Watchlist — Live SEC Alerts",
+    "description": "Track recent Form 8-K material event filings with direct SEC Archives URLs and XBRL financials for AAPL, MSFT, NVDA, AMZN, and META.",
+    "input": {
+      "tickers": [
+        "AAPL",
+        "MSFT",
+        "NVDA",
+        "AMZN",
+        "META"
+      ],
+      "formTypes": [
+        "8-K"
+      ],
+      "maxFilingsPerCompany": 5,
+      "includeKeyFinancials": true
+    }
+  },
+  {
+    "actorSlug": "sec-edgar-filings-financials-api",
+    "actorId": "Qdp75ta9Bqi4WRVGN",
+    "taskName": "sec-cloud-saas-financials",
+    "title": "Public Cloud SaaS Filings & GAAP Revenue Snapshot",
+    "description": "Pull recent 10-K, 10-Q, and 8-K filings with latest US-GAAP XBRL financials for public cloud leaders CRM, SNOW, DDOG, and NET.",
+    "input": {
+      "tickers": [
+        "CRM",
+        "SNOW",
+        "DDOG",
+        "NET"
+      ],
+      "formTypes": [
+        "10-K",
+        "10-Q",
+        "8-K"
+      ],
+      "maxFilingsPerCompany": 3,
+      "includeKeyFinancials": true
+    }
+  },
+  {
+    "actorSlug": "shopify-store-catalog-intel",
+    "actorId": "cFIixFNmEhWA0ediY",
+    "taskName": "shopify-apparel-competitor-bench",
+    "title": "DTC Apparel Benchmark — Pricing, Discounts & Apps",
+    "description": "Compare catalog depth, price distribution, active discount %, in-stock ratio, and 25+ installed apps across kith.com, chubbiesshorts.com, and allbirds.com.",
+    "input": {
+      "storeDomains": [
+        "kith.com",
+        "chubbiesshorts.com",
+        "allbirds.com"
+      ],
+      "maxProductsPerStore": 250,
+      "concurrency": 8
+    }
+  },
+  {
+    "actorSlug": "shopify-store-catalog-intel",
+    "actorId": "cFIixFNmEhWA0ediY",
+    "taskName": "shopify-fitness-beauty-stack",
+    "title": "Shopify App-Stack Discovery — Fitness & Consumer Brands",
+    "description": "Detect installed Shopify apps (Klaviyo, Yotpo, Recharge, Triple Whale, Loop Returns) and pricing stats for gymshark.com, brooklinen.com, and bombas.com.",
+    "input": {
+      "storeDomains": [
+        "gymshark.com",
+        "brooklinen.com",
+        "bombas.com"
+      ],
+      "maxProductsPerStore": 150,
+      "concurrency": 8
+    }
+  },
+  {
+    "actorSlug": "shopify-store-catalog-intel",
+    "actorId": "cFIixFNmEhWA0ediY",
+    "taskName": "shopify-quick-promo-audit",
+    "title": "Fast Promo & Stockout Check — 50-SKU Sample",
+    "description": "Rapid 50-product sample check across kith.com, allbirds.com, and chubbiesshorts.com for active discounts and variant availability.",
+    "input": {
+      "storeDomains": [
+        "kith.com",
+        "allbirds.com",
+        "chubbiesshorts.com"
+      ],
+      "maxProductsPerStore": 50,
+      "concurrency": 8
+    }
+  },
+  {
+    "actorSlug": "technical-seo-broken-link-auditor",
+    "actorId": "xUNUOE4Ji3ugLZt0z",
+    "taskName": "seo-saas-homepage-benchmark",
+    "title": "SaaS Homepage SEO & Schema Benchmark",
+    "description": "Run a complete Technical SEO audit (0-100 score, meta tags, H1/H2, canonical, JSON-LD, robots.txt/sitemap, and 12 outgoing links/page) on apify.com, linear.app, and basecamp.com.",
+    "input": {
+      "startUrls": [
+        "https://apify.com",
+        "https://linear.app",
+        "https://basecamp.com"
+      ],
+      "checkBrokenLinks": true,
+      "maxLinksToCheckPerPage": 12,
+      "concurrency": 8
+    }
+  },
+  {
+    "actorSlug": "technical-seo-broken-link-auditor",
+    "actorId": "xUNUOE4Ji3ugLZt0z",
+    "taskName": "seo-fast-meta-schema-check",
+    "title": "Fast Bulk Meta, Canonical & JSON-LD Audit",
+    "description": "Ultra-fast Technical SEO check without outgoing link crawling across apify.com, stripe.com, vercel.com, and posthog.com.",
+    "input": {
+      "startUrls": [
+        "https://apify.com",
+        "https://stripe.com",
+        "https://vercel.com",
+        "https://posthog.com"
+      ],
+      "checkBrokenLinks": false,
+      "maxLinksToCheckPerPage": 0,
+      "concurrency": 10
+    }
+  },
+  {
+    "actorSlug": "technical-seo-broken-link-auditor",
+    "actorId": "xUNUOE4Ji3ugLZt0z",
+    "taskName": "seo-deep-broken-link-scan",
+    "title": "Deep Outgoing Broken-Link & Indexing Scan (25 Links/Page)",
+    "description": "Verify up to 25 outgoing links per page alongside robots.txt, sitemap.xml, and meta indexing checks for apify.com and basecamp.com.",
+    "input": {
+      "startUrls": [
+        "https://apify.com",
+        "https://basecamp.com"
+      ],
+      "checkBrokenLinks": true,
+      "maxLinksToCheckPerPage": 25,
+      "concurrency": 8
+    }
+  }
+]

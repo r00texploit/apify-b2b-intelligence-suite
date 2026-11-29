@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "direct-ats-jobs-feed",
-  "title": "Direct ATS Career-Site Jobs Feed — Greenhouse, Ashby, Lever",
+  "title": "ATS Jobs Scraper & API — Greenhouse, Ashby, Lever & More",
   "description": "Pull live open jobs directly from official Greenhouse, Ashby, Lever & SmartRecruiters career APIs with keyword/remote filters and compensation. Zero proxies, zero scraping breaks, MCP & n8n ready.",
   "version": "1.0",
   "meta": {

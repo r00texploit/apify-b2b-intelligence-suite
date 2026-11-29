@@ -1,0 +1,340 @@
+{
+  "name": "B2B Lead Enrichment & Live Hiring-Intent Pipeline (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## B2B Lead Enrichment + ATS Hiring Signals\n\n**Setup (2 minutes):**\n1. Open **Apify: Enrich B2B Domains** and **Apify: Fetch Live ATS Jobs** and replace `YOUR_APIFY_TOKEN` in the `Authorization` header (`Bearer YOUR_APIFY_TOKEN`).\n2. Edit the domain list and optional job keywords in **Target Account Domains**.\n3. Connect your **Google Sheets** document ID (`YOUR_GOOGLE_SHEET_ID`) and **Slack** channel ID (`YOUR_SLACK_CHANNEL_ID`).\n\n**Cost:** ~$0.005/domain + $0.004/job (covered by Apify's free $5/mo credit tier).",
+        "height": 230,
+        "width": 520,
+        "color": 4
+      },
+      "id": "a1b2c3d4-1001-4000-8000-000000000001",
+      "name": "Setup Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -40
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-1001-4000-8000-000000000002",
+      "name": "Run Pipeline",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Edit target domains and optional ATS job filters here\nreturn [\n  {\n    json: {\n      domains: [\n        'apify.com',\n        'linear.app',\n        'basecamp.com'\n      ],\n      maxSubpagesPerDomain: 3,\n      checkHiringSignals: true,\n      checkShopifyCatalog: true,\n      concurrency: 10,\n      requestTimeoutMs: 8000,\n      jobKeywords: ['engineer', 'sales', 'growth'],\n      locationFilter: '',\n      remoteOnly: false,\n      maxJobsPerCompany: 10\n    }\n  }\n];"
+      },
+      "id": "a1b2c3d4-1001-4000-8000-000000000003",
+      "name": "Target Account Domains",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        420,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/booming_tuxedo~b2b-domain-intelligence-enricher/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domains: $json.domains, maxSubpagesPerDomain: $json.maxSubpagesPerDomain, checkHiringSignals: $json.checkHiringSignals, checkShopifyCatalog: $json.checkShopifyCatalog, concurrency: $json.concurrency, requestTimeoutMs: $json.requestTimeoutMs }) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "a1b2c3d4-1001-4000-8000-000000000004",
+      "name": "Apify: Enrich B2B Domains",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const enrichedAt = new Date().toISOString().slice(0, 10);\nreturn $input.all().map(({ json }) => ({\n  json: {\n    enrichedAt,\n    domain: json.domain || '',\n    companyName: json.companyName || '',\n    primaryEmail: json.primaryEmail || '',\n    emailProvider: json.emailProvider || '',\n    emailReadinessScore: json.emailReadinessScore ?? 0,\n    phones: Array.isArray(json.phones) ? json.phones.join(', ') : (json.phones || ''),\n    linkedinUrl: json.linkedinUrl || '',\n    techStack: Array.isArray(json.techStack) ? json.techStack.join(', ') : (json.techStack || ''),\n    atsPlatform: json.atsPlatform || '',\n    openJobsCount: json.openJobsCount ?? 0,\n    isShopify: Boolean(json.isShopify),\n    shopifyProductCount: json.shopifyProductCount ?? 0,\n    status: json.status || ''\n  }\n}));"
+      },
+      "id": "a1b2c3d4-1001-4000-8000-000000000005",
+      "name": "Format Account Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-1001-4000-8000-000000000006",
+      "name": "Google Sheets: Log Enriched Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1180,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-open-jobs",
+              "leftValue": "={{ Number($json.openJobsCount || 0) }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "cond-email-score",
+              "leftValue": "={{ Number($json.emailReadinessScore || 0) }}",
+              "rightValue": 60,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-1001-4000-8000-000000000007",
+      "name": "Filter High-Intent Hiring Accounts",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        920,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nif (items.length === 0) {\n  return [];\n}\n\nconst config = $('Target Account Domains').first().json;\nconst companies = [...new Set(items.map((item) => item.json.domain).filter(Boolean))];\n\nif (companies.length === 0) {\n  return [];\n}\n\nreturn [\n  {\n    json: {\n      companies,\n      keywords: config.jobKeywords || [],\n      locationFilter: config.locationFilter || '',\n      remoteOnly: Boolean(config.remoteOnly),\n      maxJobsPerCompany: Number(config.maxJobsPerCompany || 10)\n    }\n  }\n];"
+      },
+      "id": "a1b2c3d4-1001-4000-8000-000000000008",
+      "name": "Build ATS Lookup Batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/booming_tuxedo~direct-ats-jobs-feed/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ companies: $json.companies, keywords: $json.keywords, locationFilter: $json.locationFilter, remoteOnly: $json.remoteOnly, maxJobsPerCompany: $json.maxJobsPerCompany }) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "a1b2c3d4-1001-4000-8000-000000000009",
+      "name": "Apify: Fetch Live ATS Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const jobs = $input.all().map((item) => item.json).filter((j) => j.title);\nif (jobs.length === 0) {\n  return [];\n}\n\nconst grouped = {};\nfor (const job of jobs) {\n  const key = job.company || 'Unknown';\n  if (!grouped[key]) {\n    grouped[key] = { atsPlatform: job.atsPlatform || 'ATS', roles: [] };\n  }\n  grouped[key].roles.push(job);\n}\n\nconst sections = Object.entries(grouped).map(([company, data]) => {\n  const topRoles = data.roles.slice(0, 5).map((r) => {\n    const comp = r.compensation ? ` | ${r.compensation}` : '';\n    const loc = r.location ? ` (${r.location})` : '';\n    return `• <${r.applyUrl}|${r.title}>${loc}${comp}`;\n  }).join('\\n');\n  return `*${company}* (${data.atsPlatform} — ${data.roles.length} matching roles)\\n${topRoles}`;\n});\n\nreturn [\n  {\n    json: {\n      totalMatchingJobs: jobs.length,\n      slackMessage: `:dart: *High-Intent B2B Hiring Signals* (${jobs.length} live ATS roles)\\n\\n${sections.join('\\n\\n')}`\n    }\n  }\n];"
+      },
+      "id": "a1b2c3d4-1001-4000-8000-000000000010",
+      "name": "Format Hiring Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1700,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "={{ $json.slackMessage }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "a1b2c3d4-1001-4000-8000-000000000011",
+      "name": "Slack: Send Sales Signal",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1960,
+        380
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Run Pipeline": {
+      "main": [
+        [
+          {
+            "node": "Target Account Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Target Account Domains": {
+      "main": [
+        [
+          {
+            "node": "Apify: Enrich B2B Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Enrich B2B Domains": {
+      "main": [
+        [
+          {
+            "node": "Format Account Rows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Filter High-Intent Hiring Accounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Account Rows": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Log Enriched Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High-Intent Hiring Accounts": {
+      "main": [
+        [
+          {
+            "node": "Build ATS Lookup Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build ATS Lookup Batch": {
+      "main": [
+        [
+          {
+            "node": "Apify: Fetch Live ATS Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Fetch Live ATS Jobs": {
+      "main": [
+        [
+          {
+            "node": "Format Hiring Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Hiring Digest": {
+      "main": [
+        [
+          {
+            "node": "Slack: Send Sales Signal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b2b-enrich-ats-v1-20261129",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

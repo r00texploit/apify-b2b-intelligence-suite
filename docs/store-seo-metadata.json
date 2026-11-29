@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-11-29",
+  "currentHandle": "booming_tuxedo",
+  "handleMigrationNote": "Rename your Apify username BEFORE publishing external Reddit/Dev.to/GitHub links, because actor slugs (booming_tuxedo~<actor>) change with your handle. Alternatively, Apify also resolves stable Actor IDs (e.g., /v2/acts/qcfgGD0GljrFkZk2j/...) across handle renames.",
+  "studioRebrandOptions": [
+    {
+      "option": 1,
+      "brandName": "SignalForge Data",
+      "handle": "signalforge",
+      "fallbackHandle": "signalforge_data",
+      "tagline": "Fast, zero-proxy B2B & financial data APIs for n8n, Clay & AI agents.",
+      "bio": "Zero-proxy, Pay-Per-Event B2B intelligence Actors for sales ops, e-commerce analysts, SEO teams & AI agents (MCP/n8n ready). Flat pricing, public API reliability, no headless browser bloat."
+    },
+    {
+      "option": 2,
+      "brandName": "OpenFeed Labs",
+      "handle": "openfeed_labs",
+      "fallbackHandle": "openfeed_data",
+      "tagline": "Structured public-web intelligence APIs without proxies or browser timeouts.",
+      "bio": "We build fast, deterministic Apify Actors powered by official public APIs and lightweight HTTP extraction — B2B enrichment, ATS hiring feeds, Shopify intel, SEC EDGAR financials & Technical SEO. Built for n8n, Make & MCP."
+    },
+    {
+      "option": 3,
+      "brandName": "Clearwire Intel",
+      "handle": "clearwire_intel",
+      "fallbackHandle": "clearwire_data",
+      "tagline": "Deterministic B2B enrichment, hiring, e-commerce & SEC data APIs.",
+      "bio": "Production-grade B2B data Actors with transparent Pay-Per-Event pricing ($4-$5/1k). Zero proxies, instant cold starts, clean JSON schemas, and free n8n workflow templates on GitHub."
+    }
+  ],
+  "actors": [
+    {
+      "name": "b2b-domain-intelligence-enricher",
+      "actorId": "qcfgGD0GljrFkZk2j",
+      "storeUrl": "https://apify.com/booming_tuxedo/b2b-domain-intelligence-enricher",
+      "pricing": "$5 / 1,000 domains ($0.005/event)",
+      "title": "B2B Company & Domain Enricher — Emails, Tech Stack, MX & Jobs",
+      "seoTitle": "B2B Domain & Company Enricher API — Emails, Tech Stack & MX",
+      "seoDescription": "Enrich B2B domains at $5/1k: emails, socials, MX/SPF/DMARC score, 38+ tech stack tools, live ATS jobs & Shopify stats. Zero proxies. n8n, Clay & MCP ready.",
+      "targetKeywords": [
+        "company enrichment",
+        "domain enricher",
+        "B2B email finder",
+        "tech stack scraper",
+        "lead enrichment API",
+        "MX SPF DMARC checker",
+        "Clay enrichment alternative",
+        "n8n lead enrichment",
+        "MCP server B2B data"
+      ]
+    },
+    {
+      "name": "direct-ats-jobs-feed",
+      "actorId": "080xIS7UxIIw8rbxl",
+      "storeUrl": "https://apify.com/booming_tuxedo/direct-ats-jobs-feed",
+      "pricing": "$4 / 1,000 jobs ($0.004/event)",
+      "title": "ATS Jobs Scraper & API — Greenhouse, Ashby, Lever & More",
+      "seoTitle": "Greenhouse, Ashby & Lever Jobs Scraper API — Live ATS Feed",
+      "seoDescription": "Extract live jobs directly from Greenhouse, Ashby, Lever & SmartRecruiters APIs at $4/1k. Filter by keyword, location & remote. Zero proxies. n8n & MCP ready.",
+      "targetKeywords": [
+        "Greenhouse jobs scraper",
+        "Ashby jobs API",
+        "Lever jobs scraper",
+        "SmartRecruiters API",
+        "ATS jobs feed",
+        "hiring signals API",
+        "remote jobs scraper",
+        "career page scraper",
+        "recruiting automation n8n"
+      ]
+    },
+    {
+      "name": "sec-edgar-filings-financials-api",
+      "actorId": "Qdp75ta9Bqi4WRVGN",
+      "storeUrl": "https://apify.com/booming_tuxedo/sec-edgar-filings-financials-api",
+      "pricing": "$5 / 1,000 filings ($0.005/event)",
+      "title": "SEC EDGAR Filings & XBRL Financials API (10-K, 10-Q, 8-K)",
+      "seoTitle": "SEC EDGAR API — 10-K, 10-Q, 8-K Filings & XBRL Financials",
+      "seoDescription": "Pull 10-K, 10-Q, 8-K & Form 4 filings plus XBRL Revenue, Net Income, Assets & Cash by ticker or CIK at $5/1k. Official SEC JSON, zero proxies, n8n & MCP ready.",
+      "targetKeywords": [
+        "SEC EDGAR API",
+        "10-K scraper",
+        "8-K filing alerts",
+        "XBRL financials API",
+        "SEC filings extractor",
+        "US GAAP data API",
+        "stock fundamentals API",
+        "Form 4 scraper",
+        "financial AI agent MCP"
+      ]
+    },
+    {
+      "name": "shopify-store-catalog-intel",
+      "actorId": "cFIixFNmEhWA0ediY",
+      "storeUrl": "https://apify.com/booming_tuxedo/shopify-store-catalog-intel",
+      "pricing": "$4 / 1,000 stores ($0.004/event)",
+      "title": "Shopify Store Scraper — Catalog, Pricing & 25+ Installed Apps",
+      "seoTitle": "Shopify Store Scraper — Products, Pricing & App Detector",
+      "seoDescription": "Analyze Shopify stores at $4/1k: product & variant counts, pricing, discounts, stock rate & 25+ installed apps (Klaviyo, Yotpo). Zero proxies. n8n & MCP ready.",
+      "targetKeywords": [
+        "Shopify store scraper",
+        "Shopify product scraper",
+        "Shopify app detector",
+        "Shopify competitor analysis",
+        "DTC ecommerce intelligence",
+        "Shopify pricing monitor",
+        "Klaviyo store finder",
+        "ecommerce lead generation"
+      ]
+    },
+    {
+      "name": "technical-seo-broken-link-auditor",
+      "actorId": "xUNUOE4Ji3ugLZt0z",
+      "storeUrl": "https://apify.com/booming_tuxedo/technical-seo-broken-link-auditor",
+      "pricing": "$5 / 1,000 URL audits ($0.005/event)",
+      "title": "Technical SEO Audit & Broken Link Checker — Meta & Schema",
+      "seoTitle": "Technical SEO Auditor & Broken Link Checker API (Zero Proxy)",
+      "seoDescription": "Fast bulk Technical SEO audits at $5/1k URLs: 0-100 score, meta/H1/canonical, JSON-LD schema, robots.txt, sitemap & live broken links. Zero proxies, n8n ready.",
+      "targetKeywords": [
+        "technical SEO audit",
+        "broken link checker",
+        "SEO crawler API",
+        "schema markup checker",
+        "meta tag extractor",
+        "404 link finder",
+        "bulk SEO analyzer",
+        "n8n SEO automation",
+        "MCP SEO tool"
+      ]
+    }
+  ]
+}

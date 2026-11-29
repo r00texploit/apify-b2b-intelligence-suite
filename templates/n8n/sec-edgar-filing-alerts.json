@@ -1,0 +1,233 @@
+{
+  "name": "SEC EDGAR 10-K / 10-Q / 8-K Filing & XBRL Alert Pipeline (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## SEC EDGAR Filing & XBRL Financial Alerts\n\n**Setup (2 minutes):**\n1. Open **Apify: Fetch SEC EDGAR Filings** and replace `YOUR_APIFY_TOKEN` in the `Authorization` header (`Bearer YOUR_APIFY_TOKEN`).\n2. Edit your ticker watchlist, form types (`10-K`, `10-Q`, `8-K`, `S-1`, `DEF 14A`), and `lookbackDays` in **Watchlist & Filing Config**.\n3. Connect your **Google Sheets** ID (`YOUR_GOOGLE_SHEET_ID`) and **Slack** channel ID (`YOUR_SLACK_CHANNEL_ID`).\n\n**Tip:** Keep `lookbackDays: 30` for your first test run, then tighten to `1` for daily weekday alerts.\n**Cost:** $0.005/filing ($5/1,000 filings, official SEC JSON API).",
+        "height": 250,
+        "width": 540,
+        "color": 6
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000001",
+      "name": "Setup Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 13,21 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000002",
+      "name": "Weekday Market Check (UTC)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Edit US stock tickers/CIKs, form types, and alert lookback window\nreturn [\n  {\n    json: {\n      tickers: ['AAPL', 'MSFT', 'NVDA'],\n      formTypes: ['10-K', '10-Q', '8-K'],\n      maxFilingsPerCompany: 5,\n      includeKeyFinancials: true,\n      lookbackDays: 30\n    }\n  }\n];"
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000003",
+      "name": "Watchlist & Filing Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/booming_tuxedo~sec-edgar-filings-financials-api/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ tickers: $json.tickers, formTypes: $json.formTypes, maxFilingsPerCompany: $json.maxFilingsPerCompany, includeKeyFinancials: $json.includeKeyFinancials }) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000004",
+      "name": "Apify: Fetch SEC EDGAR Filings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const config = $('Watchlist & Filing Config').first().json;\nconst lookbackDays = Number(config.lookbackDays || 30);\nconst cutoffMs = Date.now() - lookbackDays * 24 * 60 * 60 * 1000;\n\nfunction formatUsd(val) {\n  if (val === null || val === undefined || val === '') return 'N/A';\n  const num = Number(val);\n  if (Number.isNaN(num)) return String(val);\n  const abs = Math.abs(num);\n  const sign = num < 0 ? '-' : '';\n  if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(2)}B`;\n  if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(2)}M`;\n  return `${sign}$${abs.toLocaleString('en-US')}`;\n}\n\nconst out = [];\nfor (const { json } of $input.all()) {\n  if (!json.filingDate) continue;\n  const filedMs = Date.parse(json.filingDate);\n  if (!Number.isNaN(filedMs) && filedMs < cutoffMs) continue;\n\n  const revenueFmt = formatUsd(json.latestRevenueUsd);\n  const netIncomeFmt = formatUsd(json.latestNetIncomeUsd);\n  const ticker = json.ticker || 'N/A';\n  const company = json.companyName || ticker;\n  const form = json.form || 'Filing';\n\n  out.push({\n    json: {\n      ticker,\n      companyName: company,\n      form,\n      filingDate: json.filingDate,\n      reportDate: json.reportDate || '',\n      latestRevenueUsd: json.latestRevenueUsd ?? '',\n      latestNetIncomeUsd: json.latestNetIncomeUsd ?? '',\n      documentUrl: json.documentUrl || '',\n      slackMessage: `:page_facing_up: *SEC ${form} Alert — ${ticker}* (${company})\\n• Filed: ${json.filingDate}${json.reportDate ? ` | Period: ${json.reportDate}` : ''}\\n• Latest XBRL Revenue: ${revenueFmt} | Net Income: ${netIncomeFmt}\\n• Document: ${json.documentUrl || 'N/A'}`\n    }\n  });\n}\n\nreturn out;"
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000005",
+      "name": "Filter Recent Filings & Format XBRL",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(({ json }) => ({\n  json: {\n    filingDate: json.filingDate,\n    ticker: json.ticker,\n    companyName: json.companyName,\n    form: json.form,\n    reportDate: json.reportDate,\n    latestRevenueUsd: json.latestRevenueUsd,\n    latestNetIncomeUsd: json.latestNetIncomeUsd,\n    documentUrl: json.documentUrl\n  }\n}));"
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000006",
+      "name": "Prepare Sheet Row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1260,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000007",
+      "name": "Google Sheets: Log Filings",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1520,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "={{ $json.slackMessage }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000008",
+      "name": "Slack: Post SEC Filing Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1260,
+        400
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Weekday Market Check (UTC)": {
+      "main": [
+        [
+          {
+            "node": "Watchlist & Filing Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Watchlist & Filing Config": {
+      "main": [
+        [
+          {
+            "node": "Apify: Fetch SEC EDGAR Filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Fetch SEC EDGAR Filings": {
+      "main": [
+        [
+          {
+            "node": "Filter Recent Filings & Format XBRL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Recent Filings & Format XBRL": {
+      "main": [
+        [
+          {
+            "node": "Prepare Sheet Row",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Slack: Post SEC Filing Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Sheet Row": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Log Filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "sec-edgar-alerts-v1-20261129",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

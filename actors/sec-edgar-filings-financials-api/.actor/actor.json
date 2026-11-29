@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "sec-edgar-filings-financials-api",
-  "title": "US SEC EDGAR Company Filings & XBRL Financials API",
+  "title": "SEC EDGAR Filings & XBRL Financials API (10-K, 10-Q, 8-K)",
   "description": "Pull clean 10-K, 10-Q, 8-K & Form 4 filings plus latest XBRL Revenue, Net Income, Assets & Cash directly from official SEC EDGAR public JSON APIs by stock ticker or CIK. Zero proxies, MCP & n8n ready.",
   "version": "1.0",
   "meta": {

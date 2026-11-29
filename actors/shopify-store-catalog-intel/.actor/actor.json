@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "shopify-store-catalog-intel",
-  "title": "Shopify Store Catalog, Pricing & App-Stack Intelligence",
+  "title": "Shopify Store Scraper — Catalog, Pricing & 25+ Installed Apps",
   "description": "Analyze any Shopify store from its public catalog and storefront: product/variant counts, min/avg/max prices, discount rate, in-stock ratio, vendors, collections, and 25+ installed Shopify apps. Zero proxies.",
   "version": "1.0",
   "meta": {

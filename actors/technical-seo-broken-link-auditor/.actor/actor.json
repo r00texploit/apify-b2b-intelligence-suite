@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "technical-seo-broken-link-auditor",
-  "title": "Technical SEO, Meta, Schema & Broken-Link Auditor",
+  "title": "Technical SEO Audit & Broken Link Checker — Meta & Schema",
   "description": "Fast zero-proxy Technical SEO crawler: 0-100 health score, title/meta/canonical/H1/OG/JSON-LD checks, robots.txt & sitemap discovery, missing alt tags, and live broken-link detection. MCP & n8n ready.",
   "version": "1.0",
   "meta": {
